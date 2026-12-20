@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://v46yfy8enj0q"]
+
+[ext_resource type="Script" uid="uid://bem2c11ou2ms3" path="res://classes/draw_tools/draw_arrow.gd" id="1_hyipo"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_y4y8o"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hyipo"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_y4y8o")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_i24wb"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_svsb7"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_i24wb")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_vwhc3"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1q8yc"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_vwhc3")
+
+[node name="BtnArrow" type="Button" unique_id=1414960167]
+offset_right = 75.0
+offset_bottom = 35.0
+rotation = -0.5235988
+pivot_offset = Vector2(36, -33)
+theme_override_styles/normal = SubResource("StyleBoxTexture_hyipo")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_svsb7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1q8yc")
+
+[node name="arrow_normal" type="SubViewport" parent="." unique_id=1146195859]
+transparent_bg = true
+size = Vector2i(75, 35)
+
+[node name="draw" type="Control" parent="arrow_normal" unique_id=2054460903]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 40.0
+offset_right = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hyipo")
+rads = PackedFloat32Array(40, 48, 56)
+border_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+fill_color = Color(0, 0, 0, 1)
+metadata/_custom_type_script = "uid://bem2c11ou2ms3"
+
+[node name="arrow_pressed" type="SubViewport" parent="." unique_id=152096160]
+transparent_bg = true
+size = Vector2i(75, 35)
+
+[node name="draw" type="Control" parent="arrow_pressed" unique_id=151811951]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 40.0
+offset_right = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hyipo")
+rads = PackedFloat32Array(40, 48, 56)
+border_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+fill = true
+fill_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
+metadata/_custom_type_script = "uid://bem2c11ou2ms3"
+
+[node name="arrow_hover" type="SubViewport" parent="." unique_id=1453131032]
+transparent_bg = true
+size = Vector2i(75, 35)
+
+[node name="draw" type="Control" parent="arrow_hover" unique_id=927809354]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 40.0
+offset_right = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.25, 1.25)
+script = ExtResource("1_hyipo")
+rads = PackedFloat32Array(40, 48, 56)
+border_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+fill = true
+fill_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
+metadata/_custom_type_script = "uid://bem2c11ou2ms3"

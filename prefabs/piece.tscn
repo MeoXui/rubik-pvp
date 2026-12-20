@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b64kvj2xh1vgp"]
+
+[ext_resource type="Script" uid="uid://bmwye8t1cu3qp" path="res://prefabs/piece.gd" id="1_yhj56"]
+[ext_resource type="Script" uid="uid://bdiex43d02thb" path="res://classes/draw_tools/draw_rhombus.gd" id="2_udu2p"]
+
+[node name="Piece" type="Control" unique_id=2073722911]
+layout_mode = 3
+anchors_preset = 0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yhj56")
+
+[node name="t2" type="Control" parent="." unique_id=94939660]
+anchors_preset = 0
+scale = Vector2(1.732, 1)
+
+[node name="t1" type="Control" parent="t2" unique_id=2052153819]
+anchors_preset = 0
+
+[node name="draw_layer1" type="Control" parent="t2/t1" unique_id=1838432850]
+anchors_preset = 0
+offset_left = -5.0
+offset_right = -5.0
+pivot_offset = Vector2(5, 0)
+script = ExtResource("2_udu2p")
+width = 90.0
+height = 90.0
+border = false
+border_color = Color(0, 0, 0, 1)
+fill = true
+metadata/_custom_type_script = "uid://bdiex43d02thb"
+
+[node name="draw_layer2" type="Control" parent="t2/t1" unique_id=139128772]
+anchors_preset = 0
+offset_left = 5.0
+offset_right = 5.0
+pivot_offset = Vector2(-5, 0)
+script = ExtResource("2_udu2p")
+width = 90.0
+height = 90.0
+border = false
+border_color = Color(0, 0, 0, 1)
+fill = true
+metadata/_custom_type_script = "uid://bdiex43d02thb"
