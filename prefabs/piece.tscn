@@ -42,3 +42,14 @@ border = false
 border_color = Color(0, 0, 0, 1)
 fill = true
 metadata/_custom_type_script = "uid://bdiex43d02thb"
+
+[node name="btnDebug" type="Button" parent="." unique_id=659100997]
+visible = false
+layout_mode = 0
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+pivot_offset = Vector2(25, 25)
+
+[connection signal="pressed" from="btnDebug" to="." method="_on_btn_debug_pressed"]

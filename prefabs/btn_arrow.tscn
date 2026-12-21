@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://v46yfy8enj0q"]
 
+[ext_resource type="Script" uid="uid://bfrkgrcjmhyti" path="res://prefabs/btn_arrow.gd" id="1_5bxmn"]
 [ext_resource type="Script" uid="uid://bem2c11ou2ms3" path="res://classes/draw_tools/draw_arrow.gd" id="1_hyipo"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_y4y8o"]
@@ -31,6 +32,7 @@ pivot_offset = Vector2(36, -33)
 theme_override_styles/normal = SubResource("StyleBoxTexture_hyipo")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_svsb7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_1q8yc")
+script = ExtResource("1_5bxmn")
 
 [node name="arrow_normal" type="SubViewport" parent="." unique_id=1146195859]
 transparent_bg = true

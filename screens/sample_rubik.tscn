@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://l3gyumtt0bv5"]
 
 [ext_resource type="Script" uid="uid://ddi87jp7mcdvg" path="res://others/create_frame.gd" id="1_dwcbc"]
+[ext_resource type="Script" uid="uid://cjklf6ckey6rg" path="res://others/recorder.gd" id="1_stmxd"]
 [ext_resource type="PackedScene" uid="uid://v46yfy8enj0q" path="res://prefabs/btn_arrow.tscn" id="1_up3j7"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_w3vb7"]
@@ -45,27 +46,6 @@ viewport_path = NodePath("arrow_hover")
 resource_local_to_scene = true
 texture = SubResource("ViewportTexture_2g0l0")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_5ofj2"]
-viewport_path = NodePath("arrow_normal")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ybhqq"]
-resource_local_to_scene = true
-texture = SubResource("ViewportTexture_5ofj2")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_spaal"]
-viewport_path = NodePath("arrow_pressed")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l88vx"]
-resource_local_to_scene = true
-texture = SubResource("ViewportTexture_spaal")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_ubjqn"]
-viewport_path = NodePath("arrow_hover")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1n4j1"]
-resource_local_to_scene = true
-texture = SubResource("ViewportTexture_ubjqn")
-
 [sub_resource type="ViewportTexture" id="ViewportTexture_6oqbn"]
 viewport_path = NodePath("arrow_normal")
 
@@ -87,26 +67,26 @@ viewport_path = NodePath("arrow_hover")
 resource_local_to_scene = true
 texture = SubResource("ViewportTexture_gnxq6")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_q1lpg"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_5ofj2"]
 viewport_path = NodePath("arrow_normal")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ql4gw"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ybhqq"]
 resource_local_to_scene = true
-texture = SubResource("ViewportTexture_q1lpg")
+texture = SubResource("ViewportTexture_5ofj2")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_gh2yx"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_spaal"]
 viewport_path = NodePath("arrow_pressed")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wwl55"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l88vx"]
 resource_local_to_scene = true
-texture = SubResource("ViewportTexture_gh2yx")
+texture = SubResource("ViewportTexture_spaal")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_5fm3x"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_ubjqn"]
 viewport_path = NodePath("arrow_hover")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y11a7"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1n4j1"]
 resource_local_to_scene = true
-texture = SubResource("ViewportTexture_5fm3x")
+texture = SubResource("ViewportTexture_ubjqn")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bo8a0"]
 viewport_path = NodePath("arrow_normal")
@@ -128,6 +108,27 @@ viewport_path = NodePath("arrow_hover")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jewaj"]
 resource_local_to_scene = true
 texture = SubResource("ViewportTexture_x8ppo")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_q1lpg"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ql4gw"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_q1lpg")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_gh2yx"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wwl55"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_gh2yx")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_5fm3x"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y11a7"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_5fm3x")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_up3j7"]
 viewport_path = NodePath("arrow_normal")
@@ -213,27 +214,6 @@ viewport_path = NodePath("arrow_hover")
 resource_local_to_scene = true
 texture = SubResource("ViewportTexture_b5c0w")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_08ing"]
-viewport_path = NodePath("arrow_normal")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_atmn0"]
-resource_local_to_scene = true
-texture = SubResource("ViewportTexture_08ing")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_t2lvr"]
-viewport_path = NodePath("arrow_pressed")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l51hc"]
-resource_local_to_scene = true
-texture = SubResource("ViewportTexture_t2lvr")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_6rxha"]
-viewport_path = NodePath("arrow_hover")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l4kb4"]
-resource_local_to_scene = true
-texture = SubResource("ViewportTexture_6rxha")
-
 [sub_resource type="ViewportTexture" id="ViewportTexture_nk2as"]
 viewport_path = NodePath("arrow_normal")
 
@@ -255,26 +235,26 @@ viewport_path = NodePath("arrow_hover")
 resource_local_to_scene = true
 texture = SubResource("ViewportTexture_tvniv")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_wnem8"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_08ing"]
 viewport_path = NodePath("arrow_normal")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dvldk"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_atmn0"]
 resource_local_to_scene = true
-texture = SubResource("ViewportTexture_wnem8")
+texture = SubResource("ViewportTexture_08ing")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_b52if"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_t2lvr"]
 viewport_path = NodePath("arrow_pressed")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w6oqo"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l51hc"]
 resource_local_to_scene = true
-texture = SubResource("ViewportTexture_b52if")
+texture = SubResource("ViewportTexture_t2lvr")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_b5w0h"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_6rxha"]
 viewport_path = NodePath("arrow_hover")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w3vb7"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l4kb4"]
 resource_local_to_scene = true
-texture = SubResource("ViewportTexture_b5w0h")
+texture = SubResource("ViewportTexture_6rxha")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_rq0jc"]
 viewport_path = NodePath("arrow_normal")
@@ -296,6 +276,27 @@ viewport_path = NodePath("arrow_hover")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rms38"]
 resource_local_to_scene = true
 texture = SubResource("ViewportTexture_pelyt")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_wnem8"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dvldk"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_wnem8")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_b52if"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w6oqo"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_b52if")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_b5w0h"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w3vb7"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_b5w0h")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_xgcsy"]
 viewport_path = NodePath("arrow_normal")
@@ -423,27 +424,6 @@ viewport_path = NodePath("arrow_hover")
 resource_local_to_scene = true
 texture = SubResource("ViewportTexture_8xeqm")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_sewj0"]
-viewport_path = NodePath("arrow_normal")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dydgw"]
-resource_local_to_scene = true
-texture = SubResource("ViewportTexture_sewj0")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_64w1l"]
-viewport_path = NodePath("arrow_pressed")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j2hrn"]
-resource_local_to_scene = true
-texture = SubResource("ViewportTexture_64w1l")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_477we"]
-viewport_path = NodePath("arrow_hover")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iog4n"]
-resource_local_to_scene = true
-texture = SubResource("ViewportTexture_477we")
-
 [sub_resource type="ViewportTexture" id="ViewportTexture_k0gn5"]
 viewport_path = NodePath("arrow_normal")
 
@@ -464,6 +444,27 @@ viewport_path = NodePath("arrow_hover")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_trrie"]
 resource_local_to_scene = true
 texture = SubResource("ViewportTexture_uoe1b")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_sewj0"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dydgw"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_sewj0")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_64w1l"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j2hrn"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_64w1l")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_477we"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iog4n"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_477we")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_8gplm"]
 viewport_path = NodePath("arrow_normal")
@@ -515,6 +516,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Recorder" type="Node" parent="." unique_id=860539152]
+unique_name_in_owner = true
+script = ExtResource("1_stmxd")
+
 [node name="grRota" type="Control" parent="." unique_id=969153955]
 z_index = 10
 anchors_preset = 0
@@ -552,6 +557,17 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_xgcsy")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_v16ee")
 theme_override_styles/hover = SubResource("StyleBoxTexture_l1hpq")
 
+[node name="btn+M" parent="grRota/axisX" unique_id=1007276356 instance=ExtResource("1_up3j7")]
+z_index = 5
+layout_mode = 0
+offset_left = -35.999996
+offset_top = 133.00005
+offset_right = 39.000004
+offset_bottom = 168.00005
+theme_override_styles/normal = SubResource("StyleBoxTexture_su32h")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1tbgw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_qojxs")
+
 [node name="btn-M" parent="grRota/axisX" unique_id=1739115178 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
@@ -565,16 +581,16 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_ybhqq")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l88vx")
 theme_override_styles/hover = SubResource("StyleBoxTexture_1n4j1")
 
-[node name="btn+M" parent="grRota/axisX" unique_id=1007276356 instance=ExtResource("1_up3j7")]
+[node name="btn+L" parent="grRota/axisX" unique_id=957798241 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
-offset_left = -36.0
-offset_top = 133.0
-offset_right = 39.0
-offset_bottom = 168.0
-theme_override_styles/normal = SubResource("StyleBoxTexture_su32h")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_1tbgw")
-theme_override_styles/hover = SubResource("StyleBoxTexture_qojxs")
+offset_left = -36.000027
+offset_top = 233.00008
+offset_right = 38.999973
+offset_bottom = 268.00006
+theme_override_styles/normal = SubResource("StyleBoxTexture_ji8qj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ewrw8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jewaj")
 
 [node name="btn-L" parent="grRota/axisX" unique_id=1478616488 instance=ExtResource("1_up3j7")]
 z_index = 5
@@ -588,17 +604,6 @@ scale = Vector2(-1, 1)
 theme_override_styles/normal = SubResource("StyleBoxTexture_ql4gw")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_wwl55")
 theme_override_styles/hover = SubResource("StyleBoxTexture_y11a7")
-
-[node name="btn+L" parent="grRota/axisX" unique_id=957798241 instance=ExtResource("1_up3j7")]
-z_index = 5
-layout_mode = 0
-offset_left = -36.0
-offset_top = 233.0
-offset_right = 39.0
-offset_bottom = 268.0
-theme_override_styles/normal = SubResource("StyleBoxTexture_ji8qj")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_ewrw8")
-theme_override_styles/hover = SubResource("StyleBoxTexture_jewaj")
 
 [node name="btn+X" parent="grRota/axisX" unique_id=1414960167 instance=ExtResource("1_up3j7")]
 z_index = 5
@@ -652,6 +657,17 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_0vceg")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_qbryl")
 theme_override_styles/hover = SubResource("StyleBoxTexture_3bww4")
 
+[node name="btn+E" parent="grRota/axisY" unique_id=1233692376 instance=ExtResource("1_up3j7")]
+z_index = 5
+layout_mode = 0
+offset_left = -35.999996
+offset_top = 133.0
+offset_right = 39.000004
+offset_bottom = 168.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ec2rb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xw887")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hyb86")
+
 [node name="btn-E" parent="grRota/axisY" unique_id=1941420420 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
@@ -665,16 +681,16 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_atmn0")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l51hc")
 theme_override_styles/hover = SubResource("StyleBoxTexture_l4kb4")
 
-[node name="btn+E" parent="grRota/axisY" unique_id=1233692376 instance=ExtResource("1_up3j7")]
+[node name="btn+D" parent="grRota/axisY" unique_id=277729415 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
-offset_left = -36.0
-offset_top = 133.0
-offset_right = 39.0
-offset_bottom = 168.0
-theme_override_styles/normal = SubResource("StyleBoxTexture_ec2rb")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_xw887")
-theme_override_styles/hover = SubResource("StyleBoxTexture_hyb86")
+offset_left = -35.999996
+offset_top = 232.99998
+offset_right = 39.000004
+offset_bottom = 268.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_2th72")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_yj27w")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rms38")
 
 [node name="btn-D" parent="grRota/axisY" unique_id=770143910 instance=ExtResource("1_up3j7")]
 z_index = 5
@@ -688,17 +704,6 @@ scale = Vector2(-1, 1)
 theme_override_styles/normal = SubResource("StyleBoxTexture_dvldk")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_w6oqo")
 theme_override_styles/hover = SubResource("StyleBoxTexture_w3vb7")
-
-[node name="btn+D" parent="grRota/axisY" unique_id=277729415 instance=ExtResource("1_up3j7")]
-z_index = 5
-layout_mode = 0
-offset_left = -36.0
-offset_top = 233.0
-offset_right = 39.0
-offset_bottom = 268.0
-theme_override_styles/normal = SubResource("StyleBoxTexture_2th72")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_yj27w")
-theme_override_styles/hover = SubResource("StyleBoxTexture_rms38")
 
 [node name="btn+Y" parent="grRota/axisY" unique_id=1208558046 instance=ExtResource("1_up3j7")]
 z_index = 5
@@ -777,6 +782,17 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_gx05g")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_qoctf")
 theme_override_styles/hover = SubResource("StyleBoxTexture_pq34c")
 
+[node name="btn+B" parent="grRota/axisZ" unique_id=2024054188 instance=ExtResource("1_up3j7")]
+z_index = 5
+layout_mode = 0
+offset_left = -35.999996
+offset_top = 232.99998
+offset_right = 39.000004
+offset_bottom = 268.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_eugv3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6q2ay")
+theme_override_styles/hover = SubResource("StyleBoxTexture_trrie")
+
 [node name="btn-B" parent="grRota/axisZ" unique_id=1043856790 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
@@ -789,17 +805,6 @@ scale = Vector2(-1, 1)
 theme_override_styles/normal = SubResource("StyleBoxTexture_dydgw")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_j2hrn")
 theme_override_styles/hover = SubResource("StyleBoxTexture_iog4n")
-
-[node name="btn+B" parent="grRota/axisZ" unique_id=2024054188 instance=ExtResource("1_up3j7")]
-z_index = 5
-layout_mode = 0
-offset_left = -36.0
-offset_top = 233.0
-offset_right = 39.0
-offset_bottom = 268.0
-theme_override_styles/normal = SubResource("StyleBoxTexture_eugv3")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_6q2ay")
-theme_override_styles/hover = SubResource("StyleBoxTexture_trrie")
 
 [node name="btn+Z" parent="grRota/axisZ" unique_id=2056288026 instance=ExtResource("1_up3j7")]
 z_index = 5

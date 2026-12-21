@@ -18,20 +18,20 @@ func _ready() -> void:
 	connect_buttons()
 
 
-func _rota_side(axis: int, side: int, direct: int):
-	var a1 = (axis + 1) % 3
-	var a2 =(axis + 2) % 3
-	if not side:
-		_rota_cor(a1, a2, direct)
-	if sign(cur[(axis + 3) % 3]) == side:
-		_rota_cur(a1, a2, direct)
+func _rota_side(rota: Rota):
+	var a1 = (rota.axis + 1) % 3
+	var a2 = (rota.axis + 2) % 3
+	if not rota.side:
+		_rota_cor(a1, a2, rota.direct)
+	if sign(cur[(rota.axis + 3) % 3]) == rota.side:
+		_rota_cur(a1, a2, rota.direct)
 
 
-func _rota_all(axis: int, direct: int):
-	var a1 = (axis + 1) % 3
-	var a2 =(axis + 2) % 3
-	_rota_cor(a1, a2, direct)
-	_rota_cur(a1, a2, direct)
+func _rota_all(rota: Rota):
+	var a1 = (rota.axis + 1) % 3
+	var a2 = (rota.axis + 2) % 3
+	_rota_cor(a1, a2, rota.direct)
+	_rota_cur(a1, a2, rota.direct)
 
 
 func _rota_cor(a1: int, a2: int, d: int):
@@ -50,17 +50,17 @@ func _rota_cur(a1: int, a2: int, d: int):
 
 
 func connect_buttons():
-	for rn in R3Rotas._names:
-		var rota_value = R3Rotas._get[rn]
-		var rota_path = "../grRota/axis" + "XYZ"[rota_value[0]] + "/btn" + rn
+	for rn in Rota.r3_names:
+		var rota_value: Rota = Rota.r3_values[rn]
+		var rota_path = "../grRota/axis" + "XYZ"[rota_value.axis] + "/btn" + rn
 		get_node(rota_path).pressed.connect(
-			_rota_side.bindv(rota_value)
+			_rota_side.bind(rota_value)
 		)
-	for rn in AxisRotas._names:
-		var rota_value = AxisRotas._get[rn]
-		var rota_path = "../grRota/axis" + "XYZ"[rota_value[0]] + "/btn" + rn
+	for rn in Rota.axis_names:
+		var rota_value: Rota = Rota.axis_values[rn]
+		var rota_path = "../grRota/axis" + "XYZ"[rota_value.axis] + "/btn" + rn
 		get_node(rota_path).pressed.connect(
-			_rota_all.bindv(rota_value)
+			_rota_all.bind(rota_value)
 		)
 
 
