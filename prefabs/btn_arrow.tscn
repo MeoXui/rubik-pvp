@@ -24,7 +24,9 @@ viewport_path = NodePath("arrow_hover")
 resource_local_to_scene = true
 texture = SubResource("ViewportTexture_vwhc3")
 
-[node name="BtnArrow" type="Button" unique_id=1414960167]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5bxmn"]
+
+[node name="BtnArrow" type="Button" unique_id=1414960167 groups=["PBtn"]]
 offset_right = 75.0
 offset_bottom = 35.0
 rotation = -0.5235988
@@ -32,6 +34,7 @@ pivot_offset = Vector2(36, -33)
 theme_override_styles/normal = SubResource("StyleBoxTexture_hyipo")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_svsb7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_1q8yc")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_5bxmn")
 script = ExtResource("1_5bxmn")
 
 [node name="arrow_normal" type="SubViewport" parent="." unique_id=1146195859]

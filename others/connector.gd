@@ -14,7 +14,6 @@ var mode:
 	set(v):
 		mode = v
 		Setting.turnbased = bool(v)
-		print_debug(v)
 		$"../ctn/btnEndTurn".visible = bool(v)
 
 
@@ -26,7 +25,7 @@ var free_turn := 19:
 			cross_connecting()
 var is_turn_of: String
 
-
+#chỗ này chưa tối ưu, nhớ sửa
 func _ready() -> void:
 	mode = int(Setting.turnbased)
 	$"../ctn/chkMode".button_pressed = bool(mode)
@@ -73,3 +72,7 @@ func _on_end_turn() -> void:
 	nextable.erase(is_turn_of)
 	is_turn_of = nextable.pick_random()
 	$"../ctn/btnEndTurn".position = get_node("../ctn/pos" + is_turn_of).position
+
+
+func _on_chage_turn() -> void:
+	pass # Replace with function body.

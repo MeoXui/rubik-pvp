@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://ek1k81065h5c" path="res://others/connector.gd" id="1_lgcof"]
 [ext_resource type="PackedScene" uid="uid://l3gyumtt0bv5" path="res://screens/sample_rubik.tscn" id="1_mrlqt"]
 [ext_resource type="PackedScene" uid="uid://dac2e8ejbx5hj" path="res://screens/player_rubik.tscn" id="1_nslwk"]
-[ext_resource type="Script" uid="uid://dj7dvu3an7dv1" path="res://screens/player.gd" id="4_agkoj"]
 
 [node name="Audience" type="Control" unique_id=1563530439]
 layout_mode = 3
@@ -13,12 +12,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="txt" type="Label" parent="." unique_id=924745349]
+z_index = 10
+layout_mode = 0
+offset_left = -720.0
+offset_top = -360.0
+offset_right = -490.0
+offset_bottom = -337.0
+theme_override_font_sizes/font_size = 24
+text = "Đang trong chế độ kiểm thử..."
+
 [node name="Connector" type="Node" parent="." unique_id=267904881 node_paths=PackedStringArray("PlayerA", "PlayerB")]
 unique_name_in_owner = true
 script = ExtResource("1_lgcof")
 PlayerA = NodePath("../PlayerA")
 PlayerB = NodePath("../PlayerB")
-started_random = false
 
 [node name="SampleRubik" parent="." unique_id=10392818 instance=ExtResource("1_mrlqt")]
 layout_mode = 1
@@ -33,13 +41,11 @@ offset_left = -720.0
 offset_top = -360.0
 offset_right = -1440.0
 offset_bottom = -360.0
-script = ExtResource("4_agkoj")
 
 [node name="PlayerB" parent="." unique_id=1082070636 instance=ExtResource("1_nslwk")]
 layout_mode = 1
 offset_top = -360.0
 offset_bottom = -360.0
-script = ExtResource("4_agkoj")
 
 [node name="camera" type="Camera2D" parent="." unique_id=1145769539]
 
@@ -69,11 +75,9 @@ offset_right = 800.0
 offset_bottom = 100.0
 mouse_filter = 1
 theme_override_font_sizes/font_size = 24
-disabled = true
-button_pressed = true
 text = "Theo lượt"
 
-[node name="btnEndTurn" type="Button" parent="ctn" unique_id=21084069]
+[node name="btnEndTurn" type="Button" parent="ctn" unique_id=21084069 groups=["PBtn"]]
 visible = false
 z_index = 10
 layout_mode = 0
@@ -139,4 +143,8 @@ text = "19"
 
 [connection signal="pressed" from="ctn/btnRandom" to="Connector" method="play_random"]
 [connection signal="pressed" from="ctn/chkMode" to="Connector" method="_on_chage_mode"]
+[connection signal="pressed" from="ctn/chkMode" to="PlayerA" method="_on_chage_turn"]
+[connection signal="pressed" from="ctn/chkMode" to="PlayerB" method="_on_chage_turn"]
 [connection signal="pressed" from="ctn/btnEndTurn" to="Connector" method="_on_end_turn"]
+[connection signal="pressed" from="ctn/btnEndTurn" to="PlayerA" method="_on_chage_turn"]
+[connection signal="pressed" from="ctn/btnEndTurn" to="PlayerB" method="_on_chage_turn"]

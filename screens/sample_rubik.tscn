@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ddi87jp7mcdvg" path="res://others/create_frame.gd" id="1_dwcbc"]
 [ext_resource type="Script" uid="uid://cjklf6ckey6rg" path="res://others/recorder.gd" id="1_stmxd"]
+[ext_resource type="Script" uid="uid://dj7dvu3an7dv1" path="res://screens/player.gd" id="1_tmcf0"]
 [ext_resource type="PackedScene" uid="uid://v46yfy8enj0q" path="res://prefabs/btn_arrow.tscn" id="1_up3j7"]
 [ext_resource type="Script" uid="uid://bw78imqv2yrun" path="res://others/playback.gd" id="2_ay5px"]
 [ext_resource type="Script" uid="uid://bv0bjvhg2sf7v" path="res://others/mirror.gd" id="2_burtc"]
@@ -525,6 +526,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_tmcf0")
 
 [node name="Recorder" type="Node" parent="." unique_id=860539152]
 unique_name_in_owner = true
