@@ -2,7 +2,7 @@ extends Control
 
 
 var mode := 0
-var turnbased := true
+var turnbased := false
 var rubiksize := 3
 
 

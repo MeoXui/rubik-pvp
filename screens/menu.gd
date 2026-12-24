@@ -1,7 +1,7 @@
 extends Control
 
 
-var nextscreen : String = "res://screens/sample_rubik.tscn"
+var nextscreen : String = "res://screens/audience.tscn"
 
 
 func _ready() -> void:

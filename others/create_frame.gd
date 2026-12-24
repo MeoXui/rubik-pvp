@@ -26,4 +26,5 @@ func spawn(cor: Vector3i, pos: Vector2, rota: float):
 	loca.is_testing = testing_rubik
 	loca.position = pos
 	loca.rotation = rota
+	loca.size = Vector2.ZERO
 	get_parent().add_child(loca)

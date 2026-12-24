@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://bcq1dld8iir1f"]
 
+[ext_resource type="Script" uid="uid://ek1k81065h5c" path="res://others/connector.gd" id="1_lgcof"]
+[ext_resource type="PackedScene" uid="uid://l3gyumtt0bv5" path="res://screens/sample_rubik.tscn" id="1_mrlqt"]
 [ext_resource type="PackedScene" uid="uid://dac2e8ejbx5hj" path="res://screens/player_rubik.tscn" id="1_nslwk"]
+[ext_resource type="Script" uid="uid://dj7dvu3an7dv1" path="res://screens/player.gd" id="4_agkoj"]
 
 [node name="Audience" type="Control" unique_id=1563530439]
 layout_mode = 3
@@ -10,16 +13,130 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PlayerARubik" parent="." unique_id=1668625751 instance=ExtResource("1_nslwk")]
+[node name="Connector" type="Node" parent="." unique_id=267904881 node_paths=PackedStringArray("PlayerA", "PlayerB")]
+unique_name_in_owner = true
+script = ExtResource("1_lgcof")
+PlayerA = NodePath("../PlayerA")
+PlayerB = NodePath("../PlayerB")
+started_random = false
+
+[node name="SampleRubik" parent="." unique_id=10392818 instance=ExtResource("1_mrlqt")]
+layout_mode = 1
+offset_left = -720.0
+offset_top = -1080.0
+offset_right = -720.0
+offset_bottom = -1080.0
+
+[node name="PlayerA" parent="." unique_id=1668625751 instance=ExtResource("1_nslwk")]
 layout_mode = 1
 offset_left = -720.0
 offset_top = -360.0
 offset_right = -1440.0
 offset_bottom = -360.0
+script = ExtResource("4_agkoj")
 
-[node name="PlayerBRubik" parent="." unique_id=1082070636 instance=ExtResource("1_nslwk")]
+[node name="PlayerB" parent="." unique_id=1082070636 instance=ExtResource("1_nslwk")]
 layout_mode = 1
 offset_top = -360.0
 offset_bottom = -360.0
+script = ExtResource("4_agkoj")
 
 [node name="camera" type="Camera2D" parent="." unique_id=1145769539]
+
+[node name="ctn" type="Control" parent="." unique_id=1658892944]
+anchors_preset = 0
+offset_left = -720.0
+offset_top = -360.0
+offset_right = -720.0
+offset_bottom = -360.0
+
+[node name="btnRandom" type="Button" parent="ctn" unique_id=1508919646 groups=["PBtn"]]
+z_index = 10
+layout_mode = 0
+offset_left = 620.0
+offset_right = 820.0
+offset_bottom = 50.0
+mouse_filter = 1
+theme_override_font_sizes/font_size = 24
+text = "Xáo ngẫu nhiên"
+
+[node name="chkMode" type="CheckButton" parent="ctn" unique_id=1334991601]
+z_index = 10
+layout_mode = 0
+offset_left = 640.0
+offset_top = 50.0
+offset_right = 800.0
+offset_bottom = 100.0
+mouse_filter = 1
+theme_override_font_sizes/font_size = 24
+disabled = true
+button_pressed = true
+text = "Theo lượt"
+
+[node name="btnEndTurn" type="Button" parent="ctn" unique_id=21084069]
+visible = false
+z_index = 10
+layout_mode = 0
+offset_left = 580.0
+offset_top = 600.0
+offset_right = 690.0
+offset_bottom = 650.0
+mouse_filter = 1
+theme_override_font_sizes/font_size = 24
+text = "Kết lượt
+"
+
+[node name="posA" type="Control" parent="ctn" unique_id=1344253997]
+z_index = 10
+anchors_preset = 0
+offset_left = 580.0
+offset_top = 600.0
+offset_right = 580.0
+offset_bottom = 600.0
+mouse_filter = 2
+
+[node name="posB" type="Control" parent="ctn" unique_id=85349364]
+z_index = 10
+anchors_preset = 0
+offset_left = 1300.0
+offset_top = 600.0
+offset_right = 1300.0
+offset_bottom = 600.0
+mouse_filter = 2
+
+[node name="ctntxt" type="Control" parent="ctn" unique_id=1543209980]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 720.0
+offset_top = 360.0
+offset_right = 720.0
+offset_bottom = 360.0
+grow_horizontal = 2
+
+[node name="txt" type="Label" parent="ctn/ctntxt" unique_id=1371194851]
+z_index = 10
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Lượt tự do còn:"
+horizontal_alignment = 1
+
+[node name="txtFreeTurn" type="Label" parent="ctn/ctntxt" unique_id=874823510]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 72
+text = "19"
+
+[connection signal="pressed" from="ctn/btnRandom" to="Connector" method="play_random"]
+[connection signal="pressed" from="ctn/chkMode" to="Connector" method="_on_chage_mode"]
+[connection signal="pressed" from="ctn/btnEndTurn" to="Connector" method="_on_end_turn"]

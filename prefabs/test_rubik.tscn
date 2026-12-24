@@ -11,6 +11,7 @@ offset_right = -1440.0
 offset_bottom = -720.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="frame_FUR" type="Control" parent="." unique_id=1829158477]
 z_index = 1

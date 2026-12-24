@@ -96,3 +96,5 @@ border_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 fill = true
 fill_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
 metadata/_custom_type_script = "uid://bem2c11ou2ms3"
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

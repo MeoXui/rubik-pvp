@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://ddi87jp7mcdvg" path="res://others/create_frame.gd" id="3_avsd0"]
 [ext_resource type="Script" uid="uid://ddmxsy363pf4d" path="res://others/subview.gd" id="5_h23y1"]
 [ext_resource type="PackedScene" uid="uid://djtpd3ahit3yt" path="res://prefabs/btn_show_hide.tscn" id="6_h23y1"]
+[ext_resource type="PackedScene" uid="uid://cd5ysjryoqmpm" path="res://prefabs/test_rubik.tscn" id="8_tnqfb"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_0obh8"]
 viewport_path = NodePath("view1")
@@ -548,7 +549,7 @@ layout_mode = 0
 offset_right = 720.0
 offset_bottom = 720.0
 scale = Vector2(0.3, 0.3)
-pivot_offset = Vector2(720, 720)
+pivot_offset = Vector2(0, 720)
 texture = SubResource("ViewportTexture_tnqfb")
 script = ExtResource("2_avsd0")
 pass_event = false
@@ -910,3 +911,15 @@ shared_view = NodePath("../view1")
 [node name="camera" type="Camera2D" parent="view2" unique_id=475462705]
 z_index = 10
 position = Vector2(360, 0)
+
+[node name="TestRubik" parent="." unique_id=2093041731 instance=ExtResource("8_tnqfb")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 720.0
+offset_top = 1080.0
+offset_right = 720.0
+offset_bottom = 1080.0
+grow_horizontal = 1
+grow_vertical = 1

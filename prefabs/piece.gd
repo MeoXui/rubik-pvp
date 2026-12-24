@@ -20,7 +20,8 @@ func _ready() -> void:
 		layer.fill_color = Setting.get_set_colors[nor]
 		layer.fill_color.a = 0.5
 	if not testing_piece:
-		connect_buttons()
+		connect_side_buttons(get_parent())
+		connect_axis_buttons(get_parent())
 	else:
 		remove_from_group("Pieces")
 		add_to_group("TestPieces")
@@ -42,15 +43,23 @@ func _rota(rota: Rota):
 		goto_dis_pos()
 
 
-func connect_buttons():
-	for rn in (Rota.axis_names + Rota.r3_names):
-		var values := Rota.axis_values.duplicate()
-		values.merge(Rota.r3_values)
-		var rota_value: Rota = values[rn]
-		var rota_path = "../grRota/axis" + "XYZ"[rota_value.axis] + "/btn" + rn
-		get_node(rota_path).pressed.connect(
-			_rota.bind(rota_value)
-		)
+func connect_button(rubik: Node, rota, rn):
+	var btn_path = "grRota/axis" + "XYZ"[rota.axis] + "/btn" + rn
+	rubik.get_node(btn_path).pressed.connect(
+		_rota.bind(rota)
+	)
+
+
+func connect_side_buttons(rubik: Node):
+	for rn in Rota.r3_names:
+		var rota: Rota = Rota.r3_values[rn]
+		connect_button(rubik, rota, rn)
+
+
+func connect_axis_buttons(rubik: Node):
+	for rn in Rota.axis_names:
+		var rota: Rota = Rota.axis_values[rn]
+		connect_button(rubik, rota, rn)
 
 
 func goto_dis_pos():
