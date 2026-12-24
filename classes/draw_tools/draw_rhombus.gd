@@ -2,6 +2,7 @@
 class_name DrawRhombus
 extends Draw
 
+
 @export_range(0.0, 100.0, 0.001, "or_greater", "hide_slider")
 var width := 100.0:
 	set(v):
@@ -14,7 +15,7 @@ var height := 100.0:
 		queue_redraw()
 
 
-func _get_points() -> PackedVector2Array:
+func get_points() -> PackedVector2Array:
 	return PackedVector2Array([
 		Vector2(0, -height / 2),
 		Vector2(width / 2, 0),

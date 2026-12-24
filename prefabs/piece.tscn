@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bmwye8t1cu3qp" path="res://prefabs/piece.gd" id="1_yhj56"]
 [ext_resource type="Script" uid="uid://bdiex43d02thb" path="res://classes/draw_tools/draw_rhombus.gd" id="2_udu2p"]
 
-[node name="Piece" type="Control" unique_id=2073722911]
+[node name="Piece" type="Control" unique_id=2073722911 groups=["Pieces"]]
 layout_mode = 3
 anchors_preset = 0
 grow_horizontal = 2

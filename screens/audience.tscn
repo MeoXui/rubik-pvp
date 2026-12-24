@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bcq1dld8iir1f"]
 
+[ext_resource type="PackedScene" uid="uid://dac2e8ejbx5hj" path="res://screens/player_rubik.tscn" id="1_nslwk"]
+
 [node name="Audience" type="Control" unique_id=1563530439]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +9,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="PlayerARubik" parent="." unique_id=1668625751 instance=ExtResource("1_nslwk")]
+layout_mode = 1
+offset_left = -720.0
+offset_top = -360.0
+offset_right = -1440.0
+offset_bottom = -360.0
+
+[node name="PlayerBRubik" parent="." unique_id=1082070636 instance=ExtResource("1_nslwk")]
+layout_mode = 1
+offset_top = -360.0
+offset_bottom = -360.0
+
+[node name="camera" type="Camera2D" parent="." unique_id=1145769539]

@@ -1,6 +1,10 @@
 extends Control
 
 
+@export
+var testing_piece := false
+
+
 var cor: Vector3i  #vị trí đúng trong không gian logic
 var cur: Vector3i  #vị trí hiện tại trong không gian logic
 var nor: Vector3i: #vecto pháp tuyến trong không gian logic
@@ -15,52 +19,37 @@ func _ready() -> void:
 	for layer in $t2/t1.get_children():
 		layer.fill_color = Setting.get_set_colors[nor]
 		layer.fill_color.a = 0.5
-	connect_buttons()
+	if not testing_piece:
+		connect_buttons()
+	else:
+		remove_from_group("Pieces")
+		add_to_group("TestPieces")
 
 
-func _rota_side(rota: Rota):
+func _rota(rota: Rota):
 	var a1 = (rota.axis + 1) % 3
 	var a2 = (rota.axis + 2) % 3
 	if not rota.side:
-		_rota_cor(a1, a2, rota.direct)
-	if sign(cur[(rota.axis + 3) % 3]) == rota.side:
-		_rota_cur(a1, a2, rota.direct)
-
-
-func _rota_all(rota: Rota):
-	var a1 = (rota.axis + 1) % 3
-	var a2 = (rota.axis + 2) % 3
-	_rota_cor(a1, a2, rota.direct)
-	_rota_cur(a1, a2, rota.direct)
-
-
-func _rota_cor(a1: int, a2: int, d: int):
-	var m = -cor[a1]
-	cor[a1] = cor[a2] * d
-	cor[a2] = m * d
-
-
-func _rota_cur(a1: int, a2: int, d: int):
-	rotation += PI / 3 * (abs(nor[a1]) - abs(nor[a2]))
-	var m = -cur[a1]
-	cur[a1] = cur[a2] * d
-	cur[a2] = m * d
-	$t2/t1.rotation += PI / 2 * d
-	goto_dis_pos()
+		var m = -cor[a1]
+		cor[a1] = cor[a2] * rota.direct
+		cor[a2] = m * rota.direct
+	if rota.side in [null, sign(cur[(rota.axis + 3) % 3])]:
+		rotation += PI / 3 * (abs(nor[a1]) - abs(nor[a2]))
+		var m = -cur[a1]
+		cur[a1] = cur[a2] * rota.direct
+		cur[a2] = m * rota.direct
+		$t2/t1.rotation += PI / 2 * rota.direct
+		goto_dis_pos()
 
 
 func connect_buttons():
-	for rn in Rota.r3_names:
-		var rota_value: Rota = Rota.r3_values[rn]
+	for rn in (Rota.axis_names + Rota.r3_names):
+		var values := Rota.axis_values.duplicate()
+		values.merge(Rota.r3_values)
+		var rota_value: Rota = values[rn]
 		var rota_path = "../grRota/axis" + "XYZ"[rota_value.axis] + "/btn" + rn
 		get_node(rota_path).pressed.connect(
-			_rota_side.bind(rota_value)
-		)
-	for rn in Rota.axis_names:
-		var rota_value: Rota = Rota.axis_values[rn]
-		var rota_path = "../grRota/axis" + "XYZ"[rota_value.axis] + "/btn" + rn
-		get_node(rota_path).pressed.connect(
-			_rota_all.bind(rota_value)
+			_rota.bind(rota_value)
 		)
 
 

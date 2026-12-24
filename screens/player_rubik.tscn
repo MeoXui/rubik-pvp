@@ -1,0 +1,912 @@
+[gd_scene format=3 uid="uid://dac2e8ejbx5hj"]
+
+[ext_resource type="Script" uid="uid://cjklf6ckey6rg" path="res://others/recorder.gd" id="1_f0hxv"]
+[ext_resource type="Script" uid="uid://bw78imqv2yrun" path="res://others/playback.gd" id="2_0obh8"]
+[ext_resource type="PackedScene" uid="uid://v46yfy8enj0q" path="res://prefabs/btn_arrow.tscn" id="2_7pkwh"]
+[ext_resource type="Script" uid="uid://bv0bjvhg2sf7v" path="res://others/mirror.gd" id="2_avsd0"]
+[ext_resource type="Script" uid="uid://ddi87jp7mcdvg" path="res://others/create_frame.gd" id="3_avsd0"]
+[ext_resource type="Script" uid="uid://ddmxsy363pf4d" path="res://others/subview.gd" id="5_h23y1"]
+[ext_resource type="PackedScene" uid="uid://djtpd3ahit3yt" path="res://prefabs/btn_show_hide.tscn" id="6_h23y1"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0obh8"]
+viewport_path = NodePath("view1")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_tnqfb"]
+viewport_path = NodePath("view2")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_dyn3f"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_730ci"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_dyn3f")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_p8c6n"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_od0q4"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_p8c6n")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_m2is4"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_el735"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_m2is4")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_vhx3r"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jru42"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_vhx3r")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_esh7m"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sunis"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_esh7m")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_56u01"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hq0rm"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_56u01")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_4q1f2"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6rv1t"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_4q1f2")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_k78la"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_43es6"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_k78la")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2qlus"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1b7vw"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_2qlus")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_h6nac"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q8s4y"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_h6nac")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2tesh"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aesyt"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_2tesh")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_8g6cj"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wdtab"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_8g6cj")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ufjbm"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0h7nv"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_ufjbm")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0lpvt"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xs251"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_0lpvt")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_db1g2"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lqqqa"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_db1g2")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_5edmt"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_el1a5"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_5edmt")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_1rsx6"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0v531"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_1rsx6")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_btqld"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wueln"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_btqld")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jhe43"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lxb0v"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_jhe43")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ji4qw"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12q7v"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_ji4qw")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_enuch"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jcscu"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_enuch")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_va7nb"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e8dm4"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_va7nb")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2tq2m"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n508j"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_2tq2m")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_40epn"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i45iw"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_40epn")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_i7t5b"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qe6ul"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_i7t5b")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_paory"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_atma3"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_paory")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_bv6f3"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4c622"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_bv6f3")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_878tp"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fjj8p"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_878tp")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_4vbkj"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4rvab"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_4vbkj")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_yor0l"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vwoc3"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_yor0l")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_6331h"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q30sr"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_6331h")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_4788v"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4k1pk"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_4788v")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_73kb6"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0hw7j"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_73kb6")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2smqo"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_muxvw"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_2smqo")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_r1d4a"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tsww2"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_r1d4a")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jpabg"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_soo88"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_jpabg")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_t8880"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_txh27"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_t8880")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_f8fdm"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uacla"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_f8fdm")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0q0sc"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dup5p"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_0q0sc")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ecowo"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0d2bp"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_ecowo")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_1db2t"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yoslg"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_1db2t")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_dnxiy"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xsykm"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_dnxiy")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_gx3d3"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qt72w"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_gx3d3")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_knd0l"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_go8ko"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_knd0l")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_oy0lt"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uwcuj"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_oy0lt")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_gkid6"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6eovx"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_gkid6")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_k617x"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_prb3a"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_k617x")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_27hdj"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_57k0n"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_27hdj")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_sp53o"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h2a14"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_sp53o")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_tbpvp"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t4ihw"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_tbpvp")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_udg2m"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_elvng"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_udg2m")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_u6omf"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ons6j"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_u6omf")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ocnin"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e4frw"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_ocnin")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_d8rf6"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xmmds"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_d8rf6")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_c5k74"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nt88o"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_c5k74")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_pb72s"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sub2n"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_pb72s")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_gux4a"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_238da"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_gux4a")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_b6si0"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ok8sd"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_b6si0")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_y3vgf"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3b2f4"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_y3vgf")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0c53s"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j4g1o"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_0c53s")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_eylvf"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r0npt"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_eylvf")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_guymn"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eadao"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_guymn")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_pb08g"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ct5ti"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_pb08g")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_g5boh"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ef7bq"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_g5boh")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_t7gxv"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qa07s"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_t7gxv")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_enrqv"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_alajw"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_enrqv")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_i1dfg"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ry08n"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_i1dfg")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_r52c0"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_503or"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_r52c0")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_py3bf"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0ntco"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_py3bf")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_y7f62"]
+viewport_path = NodePath("arrow_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4rgbd"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_y7f62")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_uq53i"]
+viewport_path = NodePath("arrow_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kvf2b"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_uq53i")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_cklv4"]
+viewport_path = NodePath("arrow_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1hi7h"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_cklv4")
+
+[node name="PlayerRubik" type="Control" unique_id=1668625751]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -720.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Recorder" type="Node" parent="." unique_id=338118914]
+unique_name_in_owner = true
+script = ExtResource("1_f0hxv")
+record_memories = true
+
+[node name="Playback" type="Node" parent="." unique_id=581692951]
+unique_name_in_owner = true
+script = ExtResource("2_0obh8")
+
+[node name="mirror1" type="TextureRect" parent="." unique_id=1672755411]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 720.0
+texture = SubResource("ViewportTexture_0obh8")
+script = ExtResource("2_avsd0")
+
+[node name="mirror2" type="TextureRect" parent="." unique_id=1765265871]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 720.0
+scale = Vector2(0.3, 0.3)
+pivot_offset = Vector2(720, 720)
+texture = SubResource("ViewportTexture_tnqfb")
+script = ExtResource("2_avsd0")
+pass_event = false
+draggable = true
+
+[node name="btnShowHide" parent="mirror2" unique_id=28939998 instance=ExtResource("6_h23y1")]
+layout_mode = 0
+
+[node name="view1" type="SubViewport" parent="." unique_id=1957087820]
+size = Vector2i(720, 720)
+render_target_update_mode = 4
+
+[node name="grRota" type="Control" parent="view1" unique_id=1792561026]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_left = -360.0
+offset_top = -33.4
+offset_right = -360.0
+offset_bottom = -33.4
+mouse_filter = 2
+
+[node name="axisX" type="Control" parent="view1/grRota" unique_id=580577904]
+anchors_preset = 0
+rotation = 2.0943952
+mouse_filter = 2
+
+[node name="btn+R" parent="view1/grRota/axisX" unique_id=1414960167 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 35.0
+offset_right = 39.0
+offset_bottom = 70.0
+rotation = 0.5235988
+scale = Vector2(-1, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_730ci")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_od0q4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_el735")
+
+[node name="btn-R" parent="view1/grRota/axisX" unique_id=1406968590 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 35.0
+offset_right = 39.0
+offset_bottom = 70.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_jru42")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sunis")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hq0rm")
+
+[node name="btn+M" parent="view1/grRota/axisX" unique_id=809037727 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -35.999996
+offset_top = 133.00005
+offset_right = 39.000004
+offset_bottom = 168.00005
+theme_override_styles/normal = SubResource("StyleBoxTexture_6rv1t")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_43es6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1b7vw")
+
+[node name="btn-M" parent="view1/grRota/axisX" unique_id=654710495 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 133.0
+offset_right = 39.0
+offset_bottom = 168.0
+rotation = 0.5235988
+scale = Vector2(-1, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_q8s4y")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_aesyt")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wdtab")
+
+[node name="btn+L" parent="view1/grRota/axisX" unique_id=1746126627 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.000027
+offset_top = 233.00008
+offset_right = 38.999973
+offset_bottom = 268.00006
+theme_override_styles/normal = SubResource("StyleBoxTexture_0h7nv")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xs251")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lqqqa")
+
+[node name="btn-L" parent="view1/grRota/axisX" unique_id=1608515382 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 233.0
+offset_right = 39.0
+offset_bottom = 268.0
+rotation = 0.5235988
+scale = Vector2(-1, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_el1a5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_0v531")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wueln")
+
+[node name="btn+X" parent="view1/grRota/axisX" unique_id=33163847 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 303.0
+offset_right = 39.0
+offset_bottom = 338.0
+rotation = 0.5235988
+scale = Vector2(-1.4, 1.4)
+theme_override_styles/normal = SubResource("StyleBoxTexture_lxb0v")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_12q7v")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jcscu")
+
+[node name="btn-X" parent="view1/grRota/axisX" unique_id=2007798964 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 303.0
+offset_right = 39.0
+offset_bottom = 338.0
+scale = Vector2(1.4, 1.4)
+theme_override_styles/normal = SubResource("StyleBoxTexture_e8dm4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_n508j")
+theme_override_styles/hover = SubResource("StyleBoxTexture_i45iw")
+
+[node name="axisY" type="Control" parent="view1/grRota" unique_id=614679605]
+anchors_preset = 0
+
+[node name="btn+U" parent="view1/grRota/axisY" unique_id=1116534650 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 35.0
+offset_right = 39.0
+offset_bottom = 70.0
+rotation = 0.5235988
+scale = Vector2(-1, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_qe6ul")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_atma3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4c622")
+
+[node name="btn-U" parent="view1/grRota/axisY" unique_id=802238063 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 35.0
+offset_right = 39.0
+offset_bottom = 70.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_fjj8p")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4rvab")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vwoc3")
+
+[node name="btn+E" parent="view1/grRota/axisY" unique_id=875867381 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -35.999996
+offset_top = 133.0
+offset_right = 39.000004
+offset_bottom = 168.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_q30sr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4k1pk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0hw7j")
+
+[node name="btn-E" parent="view1/grRota/axisY" unique_id=1628679298 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 133.0
+offset_right = 39.0
+offset_bottom = 168.0
+rotation = 0.5235988
+scale = Vector2(-1, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_muxvw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tsww2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_soo88")
+
+[node name="btn+D" parent="view1/grRota/axisY" unique_id=1987588866 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -35.999996
+offset_top = 232.99998
+offset_right = 39.000004
+offset_bottom = 268.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_txh27")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uacla")
+theme_override_styles/hover = SubResource("StyleBoxTexture_dup5p")
+
+[node name="btn-D" parent="view1/grRota/axisY" unique_id=659960885 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 233.0
+offset_right = 39.0
+offset_bottom = 268.0
+rotation = 0.5235988
+scale = Vector2(-1, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_0d2bp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_yoslg")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xsykm")
+
+[node name="btn+Y" parent="view1/grRota/axisY" unique_id=86210710 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 303.0
+offset_right = 39.0
+offset_bottom = 338.0
+rotation = 0.5235988
+scale = Vector2(-1.4, 1.4)
+theme_override_styles/normal = SubResource("StyleBoxTexture_qt72w")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_go8ko")
+theme_override_styles/hover = SubResource("StyleBoxTexture_uwcuj")
+
+[node name="btn-Y" parent="view1/grRota/axisY" unique_id=1338199636 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 303.0
+offset_right = 39.0
+offset_bottom = 338.0
+scale = Vector2(1.4, 1.4)
+theme_override_styles/normal = SubResource("StyleBoxTexture_6eovx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_prb3a")
+theme_override_styles/hover = SubResource("StyleBoxTexture_57k0n")
+
+[node name="axisZ" type="Control" parent="view1/grRota" unique_id=1569988863]
+anchors_preset = 0
+rotation = -2.0943952
+
+[node name="btn+F" parent="view1/grRota/axisZ" unique_id=965745558 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 35.0
+offset_right = 39.0
+offset_bottom = 70.0
+rotation = 0.5235988
+scale = Vector2(-1, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_h2a14")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_t4ihw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_elvng")
+
+[node name="btn-F" parent="view1/grRota/axisZ" unique_id=2142335959 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 35.0
+offset_right = 39.0
+offset_bottom = 70.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ons6j")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_e4frw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xmmds")
+
+[node name="btn+S" parent="view1/grRota/axisZ" unique_id=1146060185 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 133.0
+offset_right = 39.0
+offset_bottom = 168.0
+rotation = 0.5235988
+scale = Vector2(-1, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_nt88o")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sub2n")
+theme_override_styles/hover = SubResource("StyleBoxTexture_238da")
+
+[node name="btn-S" parent="view1/grRota/axisZ" unique_id=2104914368 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 133.0
+offset_right = 39.0
+offset_bottom = 168.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ok8sd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3b2f4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j4g1o")
+
+[node name="btn+B" parent="view1/grRota/axisZ" unique_id=871695168 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -35.999996
+offset_top = 232.99998
+offset_right = 39.000004
+offset_bottom = 268.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_r0npt")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_eadao")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ct5ti")
+
+[node name="btn-B" parent="view1/grRota/axisZ" unique_id=1821145264 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 233.0
+offset_right = 39.0
+offset_bottom = 268.0
+rotation = 0.5235988
+scale = Vector2(-1, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_ef7bq")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qa07s")
+theme_override_styles/hover = SubResource("StyleBoxTexture_alajw")
+
+[node name="btn+Z" parent="view1/grRota/axisZ" unique_id=194327013 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 303.0
+offset_right = 39.0
+offset_bottom = 338.0
+rotation = 0.5235988
+scale = Vector2(-1.4, 1.4)
+theme_override_styles/normal = SubResource("StyleBoxTexture_ry08n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_503or")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0ntco")
+
+[node name="btn-Z" parent="view1/grRota/axisZ" unique_id=1475549283 instance=ExtResource("2_7pkwh")]
+z_index = 5
+layout_mode = 0
+offset_left = -36.0
+offset_top = 303.0
+offset_right = 39.0
+offset_bottom = 338.0
+scale = Vector2(1.4, 1.4)
+theme_override_styles/normal = SubResource("StyleBoxTexture_4rgbd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_kvf2b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1hi7h")
+
+[node name="frame_FUR" type="Control" parent="view1" unique_id=844331123]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+offset_left = -360.0
+offset_top = -33.4
+offset_right = -360.0
+offset_bottom = -33.4
+mouse_filter = 2
+script = ExtResource("3_avsd0")
+
+[node name="frame_LDB" type="Control" parent="view1" unique_id=803839698]
+z_index = -1
+layout_mode = 3
+anchors_preset = 0
+offset_left = 360.0
+offset_top = 33.4
+offset_right = 360.0
+offset_bottom = 33.4
+mouse_filter = 2
+script = ExtResource("3_avsd0")
+
+[node name="camera" type="Camera2D" parent="view1" unique_id=950898353]
+z_index = 10
+position = Vector2(-360, 0)
+
+[node name="view2" type="SubViewport" parent="." unique_id=1399535248 node_paths=PackedStringArray("shared_view")]
+transparent_bg = true
+size = Vector2i(720, 720)
+render_target_update_mode = 4
+script = ExtResource("5_h23y1")
+shared_view = NodePath("../view1")
+
+[node name="camera" type="Camera2D" parent="view2" unique_id=475462705]
+z_index = 10
+position = Vector2(360, 0)

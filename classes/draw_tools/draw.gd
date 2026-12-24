@@ -13,9 +13,9 @@ extends Control
 		border_color = v
 		queue_redraw()
 @export_range(0.0, 10.0, 0.1, "or_greater", "hide_slider")
-var border_side := 2.0:
+var border_size := 2.0:
 	set(v):
-		border_side = max(0.0, v)
+		border_size = max(0.0, v)
 		queue_redraw()
 @export var fill := false:
 	set(v):
@@ -31,16 +31,8 @@ var border_side := 2.0:
 var points := PackedVector2Array():
 	get:
 		if not points.size():
-			points = _get_points()
+			points = get_points()
 		return points
-
-
-func _draw() -> void:
-	if fill: draw_colored_polygon(points, fill_color)
-	if border:
-		points.append(points[0])
-		draw_polyline(points, border_color, border_side, true)
-		points.remove_at(points.size() - 1)
 
 
 func _validate_property(property: Dictionary) -> void:
@@ -50,5 +42,20 @@ func _validate_property(property: Dictionary) -> void:
 		property.usage = PROPERTY_USAGE_DEFAULT if fill else PROPERTY_USAGE_NO_EDITOR
 
 
+func _draw() -> void:
+	if fill: draw_colored_polygon(points, fill_color)
+	if border:
+		points.append(points[0])
+		draw_polyline(points, border_color, border_size)
+		points.remove_at(points.size() - 1)
+
+
 @abstract
-func _get_points() -> PackedVector2Array
+func get_points() -> PackedVector2Array
+
+
+func e_pow_i(angle: float) -> Vector2:
+	angle /= TAU
+	angle -= floor(angle) if angle >= 0 else ceil(angle)
+	angle *= TAU
+	return(Vector2(cos(angle), sin(angle)))

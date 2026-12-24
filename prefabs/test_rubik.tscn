@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cd5ysjryoqmpm"]
+
+[ext_resource type="Script" uid="uid://ddi87jp7mcdvg" path="res://others/create_frame.gd" id="1_sgf5l"]
+
+[node name="TestRubik" type="Control" unique_id=2093041731]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1440.0
+offset_bottom = -720.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="frame_FUR" type="Control" parent="." unique_id=1829158477]
+z_index = 1
+anchors_preset = 0
+offset_left = -360.0
+offset_right = -360.0
+mouse_filter = 2
+script = ExtResource("1_sgf5l")
+testing_rubik = true
+
+[node name="frame_LDB" type="Control" parent="." unique_id=415731727]
+z_index = -1
+anchors_preset = 0
+offset_left = 360.0
+offset_right = 360.0
+mouse_filter = 2
+script = ExtResource("1_sgf5l")
+testing_rubik = true

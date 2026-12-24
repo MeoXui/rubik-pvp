@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://djtpd3ahit3yt"]
+
+[ext_resource type="Script" uid="uid://bnktiuk4myc3t" path="res://classes/draw_tools/draw_eye.gd" id="1_jtrfr"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_tnqfb"]
+viewport_path = NodePath("eye")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_avsd0"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_tnqfb")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_dyn3f"]
+viewport_path = NodePath("eye")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0obh8"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_dyn3f")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_od0q4"]
+viewport_path = NodePath("eye")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_730ci"]
+resource_local_to_scene = true
+texture = SubResource("ViewportTexture_od0q4")
+
+[node name="BtnEye" type="Button" unique_id=28939998]
+offset_right = 60.0
+offset_bottom = 40.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_avsd0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_0obh8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_730ci")
+
+[node name="eye" type="SubViewport" parent="." unique_id=1073024110]
+size = Vector2i(60, 40)
+
+[node name="draw" type="Control" parent="eye" unique_id=697456948]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 30.0
+offset_top = 20.0
+offset_right = 30.0
+offset_bottom = 20.0
+script = ExtResource("1_jtrfr")
+border_size = 5.0
+fill_color = Color(1, 1, 1, 0)
+metadata/_custom_type_script = "uid://bnktiuk4myc3t"
+
+[connection signal="button_down" from="." to="eye/draw" method="_switch"]

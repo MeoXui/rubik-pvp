@@ -2,6 +2,7 @@
 class_name DrawArrow
 extends Draw
 
+
 @export_range(0.0, 100.0, 0.001, "or_greater", "hide_slider")
 var rads: PackedFloat32Array = [40.0, 48.0, 56.0]:
 	set(v):
@@ -9,37 +10,34 @@ var rads: PackedFloat32Array = [40.0, 48.0, 56.0]:
 		queue_redraw()
 
 
-class Pt:
-	var r: float
-	var a: float
-	func _init(radius: float, angle: float) -> void:
-		r = radius
-		a = angle
-
-
-func _get_points() -> PackedVector2Array:
-	var listPt = [
-		Pt.new(rads[1], 4*PI/12),
-		Pt.new(rads[2], 5*PI/12),
-		Pt.new(rads[2], 8*PI/12),
-		Pt.new(rads[1], 7*PI/12),
-		Pt.new(rads[0], 8*PI/12),
-		Pt.new(rads[0], 5*PI/12)
+func get_points() -> PackedVector2Array:
+	var key_points: PackedVector2Array = [
+		rads[1] * e_pow_i(4*PI/12),
+		rads[2] * e_pow_i(5*PI/12),
+		rads[2] * e_pow_i(8*PI/12),
+		rads[1] * e_pow_i(7*PI/12),
+		rads[0] * e_pow_i(8*PI/12),
+		rads[0] * e_pow_i(5*PI/12)
 	]
+	var draw_points := PackedVector2Array()
+	for i in range(key_points.size()):
+		var p1 := key_points[i-1]
+		var p2 := key_points[i]
+		draw_points.append_array(get_elip_arc(Vector2(0, 30), p1, p2))
+	return draw_points
+
+
+static func get_elip_arc(o: Vector2, p1: Vector2, p2: Vector2, ste: int = 10) -> PackedVector2Array:
 	var pts := PackedVector2Array()
-	for i in range(listPt.size()):
-		var pt1 = listPt[i-1]
-		var pt2 = listPt[i]
-		var sta = pt1.r * cos(pt1.a)
-		var end = pt2.r * cos(pt2.a)
-		var ste = (end - sta) / 10
-		for t in range(9):
-			var x = sta + t * ste
-			pts.append(Vector2(x, f(pt1.r, pt2.r, sta, end, x) - 30))
+	var dis: float = p2.x - p1.x
+	if abs(dis) < 0.001: return pts
+	for t in range(ste):
+		var x: float = p1.x + t * dis / ste
+		pts.append(Vector2(x, f_elip_arc(p1.length(), p2.length(), p1.x, p2.x, x)) - o)
 	return pts
 
 
-func f(r1, r2, sta, end, x : float) -> float:
+static func f_elip_arc(r1, r2, sta, end, x : float) -> float:
 	var y: float = x - end
 	y = y * (r1 - r2)
 	y = y / (sta - end)

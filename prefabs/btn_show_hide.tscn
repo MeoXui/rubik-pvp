@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://djtpd3ahit3yt"]
+
+[ext_resource type="Script" uid="uid://bnktiuk4myc3t" path="res://classes/draw_tools/draw_eye.gd" id="1_jtrfr"]
+[ext_resource type="Script" uid="uid://cne85p5mpduxl" path="res://prefabs/btn_show_hide.gd" id="1_yj3b4"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_h23y1"]
+viewport_path = NodePath("shape")
+
+[node name="BtnEye" type="Button" unique_id=28939998]
+offset_right = 68.0
+offset_bottom = 48.0
+mouse_filter = 1
+icon = SubResource("ViewportTexture_h23y1")
+script = ExtResource("1_yj3b4")
+
+[node name="shape" type="SubViewport" parent="." unique_id=1073024110]
+size = Vector2i(60, 40)
+
+[node name="draw" type="Control" parent="shape" unique_id=697456948]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 30.0
+offset_top = 20.0
+offset_right = 30.0
+offset_bottom = 20.0
+script = ExtResource("1_jtrfr")
+border_size = 5.0
+fill_color = Color(1, 1, 1, 0)
+metadata/_custom_type_script = "uid://bnktiuk4myc3t"
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="pressed" from="." to="shape/draw" method="_switch"]

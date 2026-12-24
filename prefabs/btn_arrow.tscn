@@ -36,7 +36,10 @@ script = ExtResource("1_5bxmn")
 
 [node name="arrow_normal" type="SubViewport" parent="." unique_id=1146195859]
 transparent_bg = true
+handle_input_locally = false
 size = Vector2i(75, 35)
+render_target_clear_mode = 1
+render_target_update_mode = 4
 
 [node name="draw" type="Control" parent="arrow_normal" unique_id=2054460903]
 layout_mode = 3
@@ -53,7 +56,10 @@ metadata/_custom_type_script = "uid://bem2c11ou2ms3"
 
 [node name="arrow_pressed" type="SubViewport" parent="." unique_id=152096160]
 transparent_bg = true
+handle_input_locally = false
 size = Vector2i(75, 35)
+render_target_clear_mode = 1
+render_target_update_mode = 4
 
 [node name="draw" type="Control" parent="arrow_pressed" unique_id=151811951]
 layout_mode = 3
@@ -71,7 +77,10 @@ metadata/_custom_type_script = "uid://bem2c11ou2ms3"
 
 [node name="arrow_hover" type="SubViewport" parent="." unique_id=1453131032]
 transparent_bg = true
+handle_input_locally = false
 size = Vector2i(75, 35)
+render_target_clear_mode = 1
+render_target_update_mode = 4
 
 [node name="draw" type="Control" parent="arrow_hover" unique_id=927809354]
 layout_mode = 3

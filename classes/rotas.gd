@@ -2,42 +2,50 @@ class_name Rota
 extends Node
 
 
-var axis: Variant = null:
+var axis = null:
 	set(v):
-		if v != null && direct:
+		if v != null:
 			axis = [0, 1, -1][v % 3]
-var side: Variant = null:
-	set(v):
-		side = v if direct else null
+		else:
+			side = null
+			direct = 0
+var side = null
 var direct := 0:
 	set(v):
 		direct = [0, 1, 2, -1][v % 4]
-		side = side
-		axis = axis
 var invert : Rota:
 	get():
 		return new(axis, side, -direct)
+var is_hold: bool:
+	get():
+		return !direct
+var is_axis_rota: bool:
+	get():
+		return side == null
+var is_side_rota: bool:
+	get():
+		return side != null
 
 
-func _init(a: Variant = null, s: Variant = null, d: int = 0) -> void:
+func _init(a = null, s = null, d: int = 0) -> void:
 	direct = d
 	side = s
 	axis = a
 
 
-static func composite(r1: Rota, r2: Rota) -> Rota:
-	if r2 == HOLD:
+static func product(r1: Rota, r2: Rota) -> Rota:
+	if r2.is_hold:
 		return r1
-	if r1 == HOLD:
-		return HOLD
-	if (r1.side == null) && (r2.side != null):
+	if r1.is_hold:
 		return r2
-	if (r1.side != null) && (r2.side != null):
+	if r1.is_axis_rota and r2.is_side_rota:
+		return r2
+	if r1.is_side_rota and r2.is_side_rota:
 		push_error("Cannot composite!")
 	if r1.axis == r2.axis:
 		return r1
 	var v = [0, 1, -1]
-	var d = v[r2.axis - r1.axis]
+	var d = v[r2.axis - r1.axis] * r2.direct
 	v.erase(r1.axis)
 	v.erase(r2.axis)
 	var s = r1.side if r1.side == null else r1.side * d
@@ -78,8 +86,8 @@ static var r3_values = {
 }
 
 func _to_string() -> String:
-	if direct == 0:
+	if is_hold:
 		return "HOLD"
-	if side == null:
+	if is_axis_rota:
 		return "XYZ"[axis] + "(" + str(direct) + ")"
 	return "XYZ"[axis] + "(" + str(side) + ", " + str(direct) + ")"

@@ -3,6 +3,16 @@
 [ext_resource type="Script" uid="uid://ddi87jp7mcdvg" path="res://others/create_frame.gd" id="1_dwcbc"]
 [ext_resource type="Script" uid="uid://cjklf6ckey6rg" path="res://others/recorder.gd" id="1_stmxd"]
 [ext_resource type="PackedScene" uid="uid://v46yfy8enj0q" path="res://prefabs/btn_arrow.tscn" id="1_up3j7"]
+[ext_resource type="Script" uid="uid://bw78imqv2yrun" path="res://others/playback.gd" id="2_ay5px"]
+[ext_resource type="Script" uid="uid://bv0bjvhg2sf7v" path="res://others/mirror.gd" id="2_burtc"]
+[ext_resource type="Script" uid="uid://ddmxsy363pf4d" path="res://others/subview.gd" id="4_burtc"]
+[ext_resource type="PackedScene" uid="uid://cd5ysjryoqmpm" path="res://prefabs/test_rubik.tscn" id="7_ov610"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ec2rb"]
+viewport_path = NodePath("view1")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_xw887"]
+viewport_path = NodePath("view2")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_w3vb7"]
 viewport_path = NodePath("arrow_normal")
@@ -520,20 +530,60 @@ grow_vertical = 2
 unique_name_in_owner = true
 script = ExtResource("1_stmxd")
 
-[node name="grRota" type="Control" parent="." unique_id=969153955]
+[node name="Playback" type="Node" parent="." unique_id=669020681]
+unique_name_in_owner = true
+script = ExtResource("2_ay5px")
+play_speed = 100.0
+
+[node name="btnRandom" type="Button" parent="Playback" unique_id=2031117047]
+offset_left = 1240.0
+offset_right = 1440.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 24
+text = "Xáo ngẫu nhiên"
+
+[node name="btnRewind" type="Button" parent="Playback" unique_id=1067866669]
+offset_left = 1310.0
+offset_top = 50.0
+offset_right = 1440.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 24
+text = "Tua ngược"
+
+[node name="mirror1" type="TextureRect" parent="." unique_id=1732123460]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 720.0
+texture = SubResource("ViewportTexture_ec2rb")
+script = ExtResource("2_burtc")
+
+[node name="mirror2" type="TextureRect" parent="." unique_id=496261146]
+layout_mode = 0
+offset_left = 720.0
+offset_right = 1440.0
+offset_bottom = 720.0
+texture = SubResource("ViewportTexture_xw887")
+
+[node name="view1" type="SubViewport" parent="." unique_id=1755887093]
+size = Vector2i(720, 720)
+render_target_update_mode = 4
+
+[node name="grRota" type="Control" parent="view1" unique_id=969153955]
 z_index = 10
+layout_mode = 3
 anchors_preset = 0
 offset_left = -326.6
 offset_top = -33.4
 offset_right = -326.6
 offset_bottom = -33.4
-rotation = -6.2831855
+mouse_filter = 2
 
-[node name="axisX" type="Control" parent="grRota" unique_id=1245564882]
+[node name="axisX" type="Control" parent="view1/grRota" unique_id=1245564882]
 anchors_preset = 0
 rotation = 2.0943952
+mouse_filter = 2
 
-[node name="btn+R" parent="grRota/axisX" unique_id=728829126 instance=ExtResource("1_up3j7")]
+[node name="btn+R" parent="view1/grRota/axisX" unique_id=728829126 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -546,7 +596,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_rq0jc")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6lig6")
 theme_override_styles/hover = SubResource("StyleBoxTexture_pelyt")
 
-[node name="btn-R" parent="grRota/axisX" unique_id=1064135084 instance=ExtResource("1_up3j7")]
+[node name="btn-R" parent="view1/grRota/axisX" unique_id=1064135084 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -557,7 +607,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_xgcsy")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_v16ee")
 theme_override_styles/hover = SubResource("StyleBoxTexture_l1hpq")
 
-[node name="btn+M" parent="grRota/axisX" unique_id=1007276356 instance=ExtResource("1_up3j7")]
+[node name="btn+M" parent="view1/grRota/axisX" unique_id=1007276356 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -35.999996
@@ -568,7 +618,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_su32h")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_1tbgw")
 theme_override_styles/hover = SubResource("StyleBoxTexture_qojxs")
 
-[node name="btn-M" parent="grRota/axisX" unique_id=1739115178 instance=ExtResource("1_up3j7")]
+[node name="btn-M" parent="view1/grRota/axisX" unique_id=1739115178 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -581,7 +631,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_ybhqq")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l88vx")
 theme_override_styles/hover = SubResource("StyleBoxTexture_1n4j1")
 
-[node name="btn+L" parent="grRota/axisX" unique_id=957798241 instance=ExtResource("1_up3j7")]
+[node name="btn+L" parent="view1/grRota/axisX" unique_id=957798241 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.000027
@@ -592,7 +642,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_ji8qj")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ewrw8")
 theme_override_styles/hover = SubResource("StyleBoxTexture_jewaj")
 
-[node name="btn-L" parent="grRota/axisX" unique_id=1478616488 instance=ExtResource("1_up3j7")]
+[node name="btn-L" parent="view1/grRota/axisX" unique_id=1478616488 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -605,7 +655,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_ql4gw")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_wwl55")
 theme_override_styles/hover = SubResource("StyleBoxTexture_y11a7")
 
-[node name="btn+X" parent="grRota/axisX" unique_id=1414960167 instance=ExtResource("1_up3j7")]
+[node name="btn+X" parent="view1/grRota/axisX" unique_id=1414960167 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -618,7 +668,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_stmxd")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_nlcl2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ov610")
 
-[node name="btn-X" parent="grRota/axisX" unique_id=265666384 instance=ExtResource("1_up3j7")]
+[node name="btn-X" parent="view1/grRota/axisX" unique_id=265666384 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -630,10 +680,10 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_4461x")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2b1ne")
 theme_override_styles/hover = SubResource("StyleBoxTexture_b5c0w")
 
-[node name="axisY" type="Control" parent="grRota" unique_id=167591020]
+[node name="axisY" type="Control" parent="view1/grRota" unique_id=167591020]
 anchors_preset = 0
 
-[node name="btn+U" parent="grRota/axisY" unique_id=661337207 instance=ExtResource("1_up3j7")]
+[node name="btn+U" parent="view1/grRota/axisY" unique_id=661337207 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -646,7 +696,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_burtc")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ay5px")
 theme_override_styles/hover = SubResource("StyleBoxTexture_tmcf0")
 
-[node name="btn-U" parent="grRota/axisY" unique_id=2147410107 instance=ExtResource("1_up3j7")]
+[node name="btn-U" parent="view1/grRota/axisY" unique_id=2147410107 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -657,7 +707,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_0vceg")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_qbryl")
 theme_override_styles/hover = SubResource("StyleBoxTexture_3bww4")
 
-[node name="btn+E" parent="grRota/axisY" unique_id=1233692376 instance=ExtResource("1_up3j7")]
+[node name="btn+E" parent="view1/grRota/axisY" unique_id=1233692376 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -35.999996
@@ -668,7 +718,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_ec2rb")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_xw887")
 theme_override_styles/hover = SubResource("StyleBoxTexture_hyb86")
 
-[node name="btn-E" parent="grRota/axisY" unique_id=1941420420 instance=ExtResource("1_up3j7")]
+[node name="btn-E" parent="view1/grRota/axisY" unique_id=1941420420 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -681,7 +731,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_atmn0")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l51hc")
 theme_override_styles/hover = SubResource("StyleBoxTexture_l4kb4")
 
-[node name="btn+D" parent="grRota/axisY" unique_id=277729415 instance=ExtResource("1_up3j7")]
+[node name="btn+D" parent="view1/grRota/axisY" unique_id=277729415 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -35.999996
@@ -692,7 +742,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_2th72")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_yj27w")
 theme_override_styles/hover = SubResource("StyleBoxTexture_rms38")
 
-[node name="btn-D" parent="grRota/axisY" unique_id=770143910 instance=ExtResource("1_up3j7")]
+[node name="btn-D" parent="view1/grRota/axisY" unique_id=770143910 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -705,7 +755,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_dvldk")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_w6oqo")
 theme_override_styles/hover = SubResource("StyleBoxTexture_w3vb7")
 
-[node name="btn+Y" parent="grRota/axisY" unique_id=1208558046 instance=ExtResource("1_up3j7")]
+[node name="btn+Y" parent="view1/grRota/axisY" unique_id=1208558046 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -718,7 +768,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_2rdx1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2g0l0")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5ofj2")
 
-[node name="btn-Y" parent="grRota/axisY" unique_id=1359569834 instance=ExtResource("1_up3j7")]
+[node name="btn-Y" parent="view1/grRota/axisY" unique_id=1359569834 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -730,11 +780,11 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_spaal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ubjqn")
 theme_override_styles/hover = SubResource("StyleBoxTexture_6oqbn")
 
-[node name="axisZ" type="Control" parent="grRota" unique_id=1871192183]
+[node name="axisZ" type="Control" parent="view1/grRota" unique_id=1871192183]
 anchors_preset = 0
 rotation = -2.0943952
 
-[node name="btn+F" parent="grRota/axisZ" unique_id=96597925 instance=ExtResource("1_up3j7")]
+[node name="btn+F" parent="view1/grRota/axisZ" unique_id=96597925 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -747,7 +797,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_00asx")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_gnxq6")
 theme_override_styles/hover = SubResource("StyleBoxTexture_q1lpg")
 
-[node name="btn-F" parent="grRota/axisZ" unique_id=1657816445 instance=ExtResource("1_up3j7")]
+[node name="btn-F" parent="view1/grRota/axisZ" unique_id=1657816445 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -758,7 +808,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_gh2yx")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_5fm3x")
 theme_override_styles/hover = SubResource("StyleBoxTexture_bo8a0")
 
-[node name="btn+S" parent="grRota/axisZ" unique_id=2018912506 instance=ExtResource("1_up3j7")]
+[node name="btn+S" parent="view1/grRota/axisZ" unique_id=2018912506 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -771,7 +821,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_oqvmd")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_x8ppo")
 theme_override_styles/hover = SubResource("StyleBoxTexture_lighp")
 
-[node name="btn-S" parent="grRota/axisZ" unique_id=1881868354 instance=ExtResource("1_up3j7")]
+[node name="btn-S" parent="view1/grRota/axisZ" unique_id=1881868354 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -782,7 +832,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_gx05g")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_qoctf")
 theme_override_styles/hover = SubResource("StyleBoxTexture_pq34c")
 
-[node name="btn+B" parent="grRota/axisZ" unique_id=2024054188 instance=ExtResource("1_up3j7")]
+[node name="btn+B" parent="view1/grRota/axisZ" unique_id=2024054188 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -35.999996
@@ -793,7 +843,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_eugv3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6q2ay")
 theme_override_styles/hover = SubResource("StyleBoxTexture_trrie")
 
-[node name="btn-B" parent="grRota/axisZ" unique_id=1043856790 instance=ExtResource("1_up3j7")]
+[node name="btn-B" parent="view1/grRota/axisZ" unique_id=1043856790 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -806,7 +856,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_dydgw")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_j2hrn")
 theme_override_styles/hover = SubResource("StyleBoxTexture_iog4n")
 
-[node name="btn+Z" parent="grRota/axisZ" unique_id=2056288026 instance=ExtResource("1_up3j7")]
+[node name="btn+Z" parent="view1/grRota/axisZ" unique_id=2056288026 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -819,7 +869,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_jpwib")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_p40e4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_kp2ly")
 
-[node name="btn-Z" parent="grRota/axisZ" unique_id=1319885098 instance=ExtResource("1_up3j7")]
+[node name="btn-Z" parent="view1/grRota/axisZ" unique_id=1319885098 instance=ExtResource("1_up3j7")]
 z_index = 5
 layout_mode = 0
 offset_left = -36.0
@@ -831,23 +881,53 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_cq6a7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_a5sc6")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ovrh1")
 
-[node name="frame_FUR" type="Control" parent="." unique_id=440143881]
+[node name="frame_FUR" type="Control" parent="view1" unique_id=440143881]
 z_index = 1
+layout_mode = 3
 anchors_preset = 0
 offset_left = -326.6
 offset_top = -33.4
 offset_right = -326.6
 offset_bottom = -33.4
+mouse_filter = 2
 script = ExtResource("1_dwcbc")
 
-[node name="frame_LDB" type="Control" parent="." unique_id=549670492]
+[node name="frame_LDB" type="Control" parent="view1" unique_id=549670492]
 z_index = -1
+layout_mode = 3
 anchors_preset = 0
 offset_left = 326.6
 offset_top = 33.4
 offset_right = 326.6
 offset_bottom = 33.4
+mouse_filter = 2
 script = ExtResource("1_dwcbc")
 
-[node name="camera" type="Camera2D" parent="." unique_id=807017368]
+[node name="camera" type="Camera2D" parent="view1" unique_id=807017368]
 z_index = 10
+position = Vector2(-360, 0)
+
+[node name="view2" type="SubViewport" parent="." unique_id=1210202566 node_paths=PackedStringArray("shared_view")]
+size = Vector2i(720, 720)
+render_target_update_mode = 4
+script = ExtResource("4_burtc")
+shared_view = NodePath("../view1")
+
+[node name="camera" type="Camera2D" parent="view2" unique_id=418243906]
+z_index = 10
+position = Vector2(360, 0)
+
+[node name="TestRubik" parent="." unique_id=2093041731 instance=ExtResource("7_ov610")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 720.0
+offset_top = -360.0
+offset_right = 720.0
+offset_bottom = -360.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[connection signal="pressed" from="Playback/btnRandom" to="Playback" method="play_random"]
+[connection signal="pressed" from="Playback/btnRewind" to="Playback" method="rewind_histories"]

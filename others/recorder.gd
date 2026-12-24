@@ -1,31 +1,58 @@
 extends Node
 
-var absolute_histories: Array[Rota] = []
-var relative_histories: Array[Rota] = []
-var memories: Array[Rota] = []
+
+@export var record_memories := false
 
 
-func _add_history(rota_name: String):
-	if rota_name in Rota.axis_names:
+var abso_histories: Array[Rota] = []
+var rela_histories := []
+var memories := []
+
+
+func _on_record(rota: Variant):
+	if rota is String:
+		var merge_map = Rota.axis_values.duplicate()
+		merge_map.merge(Rota.r3_values)
+		rota = merge_map[rota]
+	rota = rota as Rota
+	abso_histories.append(rota)
+	if rota.is_axis_rota:
+		rela_histories = rela_histories.map(
+			func(elm): return Rota.product(elm, rota)
+		)
+		memories = memories.map(
+			func(elm): return Rota.product(elm, rota)
+		)
 		return
-	absolute_histories.append(Rota.r3_values[rota_name])
-	relative_histories.append(Rota.r3_values[rota_name])
+	rela_histories.append(rota)
+	if record_memories:
+		if Setting.turnbased:
+			memories.clear()
+		memories.append(rota)
 
 
-func _add_memory(rota_name: String):
-	if rota_name in Rota.axis_names:
+func _on_rewind(rota: Variant):
+	if rota is String:
+		var merge_map = Rota.axis_values.duplicate()
+		merge_map.merge(Rota.r3_values)
+		rota = merge_map[rota]
+	rota = rota as Rota
+	if rota.is_axis_rota:
+		abso_histories.pop_back()
+		rela_histories = rela_histories.map(
+			func(elm): return Rota.product(elm, rota)
+		)
+		memories = memories.map(
+			func(elm): return Rota.product(elm, rota)
+		)
 		return
-	if Setting.turnbased:
-		memories.clear()
-	memories.append(Rota.r3_values[rota_name])
-
-
-func _on_rota_axis(rota_name: String):
-	if not rota_name in Rota.axis_names:
-		return
-	absolute_histories.append(Rota.axis_values[rota_name])
-	var rota: Rota = Rota.axis_values[rota_name]
-	for i in range(relative_histories.size()):
-		relative_histories[i] = Rota.composite(relative_histories[i], rota)
-	for i in range(memories.size()):
-		memories[i] = Rota.composite(memories[i], rota)
+	var temp := []
+	while true:
+		temp.insert(0, abso_histories.pop_back())
+		if temp[0].side != null:
+			temp.pop_front()
+			break
+		pass
+	abso_histories.append_array(temp as Array[Rota])
+	rela_histories.pop_back()
+	
