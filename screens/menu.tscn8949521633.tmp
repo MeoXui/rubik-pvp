@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://5qo6j0hddkgp"]
+
+[ext_resource type="Script" uid="uid://4k1sg6v1gi78" path="res://screens/menu.gd" id="1_o3ram"]
+[ext_resource type="Script" uid="uid://gsd7r6fjdqyd" path="res://others/setting.gd" id="2_lt0en"]
+
+[node name="Menu" type="Control" unique_id=1601067926]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_o3ram")
+
+[node name="Setting" type="Control" parent="." unique_id=819016385]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_lt0en")

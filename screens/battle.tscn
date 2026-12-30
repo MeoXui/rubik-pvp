@@ -1,0 +1,326 @@
+[gd_scene format=3 uid="uid://c46y24gkx2wwj"]
+
+[ext_resource type="PackedScene" uid="uid://hiai66ur3dok" path="res://screens/sample_rubik.tscn" id="1_7sayv"]
+[ext_resource type="Script" uid="uid://1schhibw5e1p" path="res://others/controller.gd" id="1_i8oke"]
+[ext_resource type="PackedScene" uid="uid://c4vpk88uyfmun" path="res://screens/player_rubik.tscn" id="2_h4lnp"]
+[ext_resource type="Script" uid="uid://by1dbfkjqppm3" path="res://others/mirror_passevent.gd" id="3_y8ehk"]
+[ext_resource type="Script" uid="uid://cnn68yyc5tald" path="res://others/mirror_draggable.gd" id="4_0q410"]
+
+[node name="Battle" type="Control" unique_id=103844218]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Controller" type="Node" parent="." unique_id=2007633411 node_paths=PackedStringArray("players_rubik")]
+unique_name_in_owner = true
+script = ExtResource("1_i8oke")
+players_rubik = [NodePath("../PlayerARubik"), NodePath("../PlayerBRubik")]
+
+[node name="SampleRubik" parent="." unique_id=1343757533 instance=ExtResource("1_7sayv")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -720.0
+offset_top = -2520.0
+offset_right = 720.0
+offset_bottom = -1800.0
+
+[node name="ctn_confirms" type="HBoxContainer" parent="SampleRubik" unique_id=912880935]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.95
+anchor_right = 0.95
+anchor_bottom = 0.95
+offset_top = -53.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 72
+
+[node name="ctnA" type="HBoxContainer" parent="SampleRubik/ctn_confirms" unique_id=1906513805]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="txt_playerA" type="Label" parent="SampleRubik/ctn_confirms/ctnA" unique_id=1998586126]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Player A:"
+
+[node name="btn_refuses" type="Button" parent="SampleRubik/ctn_confirms/ctnA" unique_id=366425501 groups=["PBtn"]]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "❌"
+flat = true
+
+[node name="btn_agrees" type="Button" parent="SampleRubik/ctn_confirms/ctnA" unique_id=478150869 groups=["PBtn"]]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "✔"
+flat = true
+
+[node name="ctnB" type="HBoxContainer" parent="SampleRubik/ctn_confirms" unique_id=323119462]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="txt_playerB" type="Label" parent="SampleRubik/ctn_confirms/ctnB" unique_id=1665074901]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Player B:"
+
+[node name="btn_refuses" type="Button" parent="SampleRubik/ctn_confirms/ctnB" unique_id=468676439 groups=["PBtn"]]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "❌"
+flat = true
+
+[node name="btn_agrees" type="Button" parent="SampleRubik/ctn_confirms/ctnB" unique_id=1197686595 groups=["PBtn"]]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "✔"
+flat = true
+
+[node name="cmr_sample" type="Camera2D" parent="SampleRubik" unique_id=287331249]
+offset = Vector2(720, 360)
+
+[node name="PlayerARubik" parent="." unique_id=1887805768 node_paths=PackedStringArray("rivals") instance=ExtResource("2_h4lnp")]
+layout_mode = 1
+anchor_left = 0.25
+anchor_top = 0.5
+anchor_right = 0.25
+anchor_bottom = 0.5
+offset_left = -2520.0
+offset_top = -360.0
+offset_right = -1800.0
+offset_bottom = 360.0
+mouse_filter = 2
+rivals = [NodePath("../PlayerBRubik")]
+
+[node name="mirror1" type="TextureRect" parent="PlayerARubik" unique_id=494015779]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 3.5
+anchor_top = 0.5
+anchor_right = 3.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -360.0
+offset_right = 360.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_y8ehk")
+passevent = false
+
+[node name="txt_name" type="Label" parent="PlayerARubik/mirror1" unique_id=1857660860]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -114.0
+offset_top = 24.0
+offset_right = 114.0
+offset_bottom = 98.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 54
+text = "Player A:"
+
+[node name="ctn_turn" type="VBoxContainer" parent="PlayerARubik/mirror1" unique_id=105830347]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = -40.0
+offset_right = 86.0
+offset_bottom = -36.0
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="txt_side" type="Label" parent="PlayerARubik/mirror1/ctn_turn" unique_id=739389053]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Số lần xoay: 1"
+
+[node name="txt_axis" type="Label" parent="PlayerARubik/mirror1/ctn_turn" unique_id=999576328]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Số lần lật: 2"
+
+[node name="btn_end" type="Button" parent="PlayerARubik/mirror1/ctn_turn" unique_id=1344939070]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Kết lượt
+"
+
+[node name="mirror2" type="TextureRect" parent="PlayerARubik" unique_id=1138910424]
+z_index = 10
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 3.5
+anchor_top = 0.5
+anchor_right = 3.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -360.0
+offset_right = 360.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+pivot_offset = Vector2(0, 360)
+flip_h = true
+script = ExtResource("4_0q410")
+
+[node name="PlayerBRubik" parent="." unique_id=1956526918 node_paths=PackedStringArray("rivals") instance=ExtResource("2_h4lnp")]
+layout_mode = 1
+anchor_left = 0.75
+anchor_top = 0.5
+anchor_right = 0.75
+anchor_bottom = 0.5
+offset_left = 1800.0
+offset_top = -360.0
+offset_right = 2520.0
+offset_bottom = 360.0
+mouse_filter = 2
+rivals = [NodePath("../PlayerARubik")]
+
+[node name="mirror1" type="TextureRect" parent="PlayerBRubik" unique_id=506838088]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -2.5
+anchor_top = 0.5
+anchor_right = -2.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -360.0
+offset_right = 360.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_y8ehk")
+passevent = false
+
+[node name="txt_name" type="Label" parent="PlayerBRubik/mirror1" unique_id=635423101]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -113.5
+offset_top = 24.0
+offset_right = 113.5
+offset_bottom = 98.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 54
+text = "Player B:"
+
+[node name="ctn_turn" type="VBoxContainer" parent="PlayerBRubik/mirror1" unique_id=151890130]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -229.0
+offset_top = -70.0
+offset_right = -72.0
+offset_bottom = -36.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="txt_side" type="Label" parent="PlayerBRubik/mirror1/ctn_turn" unique_id=406241312]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Số lần xoay: 1"
+
+[node name="txt_axis" type="Label" parent="PlayerBRubik/mirror1/ctn_turn" unique_id=143159539]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Số lần lật: 2"
+
+[node name="btn_end" type="Button" parent="PlayerBRubik/mirror1/ctn_turn" unique_id=1610073989]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Kết lượt
+"
+
+[node name="mirror2" type="TextureRect" parent="PlayerBRubik" unique_id=1922283355]
+z_index = 10
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -2.5
+anchor_top = 0.5
+anchor_right = -2.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -360.0
+offset_right = 360.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+pivot_offset = Vector2(720, 360)
+flip_h = true
+script = ExtResource("4_0q410")
+
+[node name="ctn_free_turn" type="Control" parent="." unique_id=238056761]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="txt_free" type="Label" parent="ctn_free_turn" unique_id=1281502819]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -38.0
+offset_top = 36.0
+offset_right = 38.0
+offset_bottom = 59.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 36
+text = "Free turn:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="txt_turn" type="Label" parent="ctn_free_turn" unique_id=350976027]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -31.0
+offset_top = 86.0
+offset_right = 31.0
+offset_bottom = 160.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 54
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="SampleRubik/ctn_confirms/ctnA/btn_refuses" to="Controller" method="_on_btn_refuses_pressed" binds= ["A"]]
+[connection signal="pressed" from="SampleRubik/ctn_confirms/ctnA/btn_agrees" to="Controller" method="_on_btn_agrees_pressed" binds= ["A"]]
+[connection signal="pressed" from="SampleRubik/ctn_confirms/ctnB/btn_refuses" to="Controller" method="_on_btn_refuses_pressed" binds= ["B"]]
+[connection signal="pressed" from="SampleRubik/ctn_confirms/ctnB/btn_agrees" to="Controller" method="_on_btn_agrees_pressed" binds= ["B"]]
+[connection signal="pressed" from="PlayerARubik/mirror1/ctn_turn/btn_end" to="Controller" method="_on_turn_changes"]
+[connection signal="pressed" from="PlayerBRubik/mirror1/ctn_turn/btn_end" to="Controller" method="_on_turn_changes"]

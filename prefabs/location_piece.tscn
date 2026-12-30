@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://r7qc5ourkglm"]
+
+[ext_resource type="Script" uid="uid://c467p42wrssg0" path="res://prefabs/location_piece.gd" id="1_y811h"]
+
+[node name="LocationPiece" type="Control" unique_id=521075138]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.577)
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+script = ExtResource("1_y811h")
+
+[node name="btn" type="Button" parent="." unique_id=417345298 groups=["PBtn"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.7853982
+pivot_offset = Vector2(50, 50)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0.5019608)
+theme_override_font_sizes/font_size = 36
+flat = true
+icon_alignment = 1
+
+[node name="txt" type="Label" parent="." unique_id=1413915781]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.5
+offset_top = -37.0
+offset_right = 33.5
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "±H"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_down" from="btn" to="." method="_on_down"]
+[connection signal="button_up" from="btn" to="." method="_on_up"]
+[connection signal="mouse_entered" from="btn" to="." method="_on_mouse_entered"]
+[connection signal="pressed" from="btn" to="." method="_on_pressed"]

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://tlai0dfi3qof"]
+
+[ext_resource type="Script" uid="uid://dsdbndjoc8lcd" path="res://prefabs/rubik.gd" id="1_gr015"]
+[ext_resource type="Script" uid="uid://xdtso8kfgps6" path="res://others/frame.gd" id="1_y5non"]
+[ext_resource type="Script" uid="uid://cbggvgtkx0y6y" path="res://others/play_and_recorder.gd" id="2_6ihor"]
+
+[node name="Rubik" type="Control" unique_id=1966775576]
+layout_mode = 3
+anchors_preset = 0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+script = ExtResource("1_gr015")
+
+[node name="Recorder" type="Node" parent="." unique_id=1936518330]
+unique_name_in_owner = true
+script = ExtResource("2_6ihor")
+
+[node name="frame_FUR" type="Control" parent="." unique_id=257706244]
+z_index = 1
+anchors_preset = 0
+offset_left = -360.0
+offset_right = -360.0
+mouse_filter = 2
+script = ExtResource("1_y5non")
+
+[node name="frame_LDB" type="Control" parent="." unique_id=1700231168]
+z_index = -1
+anchors_preset = 0
+offset_left = 360.0
+offset_right = 360.0
+mouse_filter = 2
+script = ExtResource("1_y5non")
+
+[node name="ctn_axis_btn" type="Control" parent="." unique_id=2140118347]
+visible = false
+layout_mode = 1
+anchors_preset = 0
+offset_left = -360.0
+offset_right = -360.0
+
+[node name="Button" type="Button" parent="ctn_axis_btn" unique_id=921614435]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 260.0
+offset_top = -150.0
+offset_right = 360.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(-260, 150)

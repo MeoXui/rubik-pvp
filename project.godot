@@ -10,28 +10,56 @@ config_version=5
 
 [application]
 
-config/name="Rubik PvP"
-run/main_scene="uid://bnlnjy7d3swai"
-config/features=PackedStringArray("4.8", "C#", "GL Compatibility")
+config/name="Rubik PvP v0.1.0"
+run/main_scene="uid://5qo6j0hddkgp"
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
-Setting="*uid://mhvq8vhh5wyt"
+Setting="*uid://dedj3ltnxxgxc"
 
 [display]
 
 window/size/viewport_width=1440
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
-[dotnet]
+[global_group]
 
-project/assembly_name="Rubik PvP"
+PBtn=""
 
 [gui]
 
 common/auto_focus_strategy=1
+
+[input]
+
+"Rotate X-axis forward"={
+"deadzone": 0.2,
+"events": [null]
+}
+"Rotate X-axis reverse"={
+"deadzone": 0.2,
+"events": []
+}
+"Rotate Y-axis forward"={
+"deadzone": 0.2,
+"events": []
+}
+"Rotate Y-axis reverse"={
+"deadzone": 0.2,
+"events": []
+}
+"Rotate Z-axis forward"={
+"deadzone": 0.2,
+"events": []
+}
+"Rotate Z-axis reverse"={
+"deadzone": 0.2,
+"events": []
+}
 
 [input_devices]
 

@@ -1,55 +1,83 @@
-[gd_scene format=3 uid="uid://b64kvj2xh1vgp"]
+[gd_scene format=3 uid="uid://pwevd1y4nffh"]
 
-[ext_resource type="Script" uid="uid://bmwye8t1cu3qp" path="res://prefabs/piece.gd" id="1_yhj56"]
-[ext_resource type="Script" uid="uid://bdiex43d02thb" path="res://classes/draw_tools/draw_rhombus.gd" id="2_udu2p"]
+[ext_resource type="Script" uid="uid://c261vf2uhi8sq" path="res://prefabs/piece.gd" id="1_udu2p"]
+[ext_resource type="Script" uid="uid://cd6rji7ahuiu0" path="res://others/draw_tools/draw_rhombus.gd" id="1_yhj56"]
 
-[node name="Piece" type="Control" unique_id=2073722911 groups=["Pieces"]]
+[node name="Piece" type="Control" unique_id=652861058]
 layout_mode = 3
 anchors_preset = 0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_yhj56")
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+script = ExtResource("1_udu2p")
 
-[node name="t2" type="Control" parent="." unique_id=94939660]
-anchors_preset = 0
+[node name="projection2" type="Control" parent="." unique_id=467814464]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
 scale = Vector2(1.732, 1)
+mouse_filter = 2
 
-[node name="t1" type="Control" parent="t2" unique_id=2052153819]
-anchors_preset = 0
+[node name="projection1" type="Control" parent="projection2" unique_id=537253005]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="draw_layer1" type="Control" parent="t2/t1" unique_id=1838432850]
+[node name="drawlayer1" type="Control" parent="projection2/projection1" unique_id=52383423]
 anchors_preset = 0
-offset_left = -5.0
-offset_right = -5.0
-pivot_offset = Vector2(5, 0)
-script = ExtResource("2_udu2p")
-width = 90.0
-height = 90.0
+offset_left = -1.0
+offset_right = -1.0
+scale = Vector2(5, 5)
+pivot_offset = Vector2(1, 0)
+mouse_filter = 2
+script = ExtResource("1_yhj56")
+width = 18.0
+height = 18.0
 border = false
-border_color = Color(0, 0, 0, 1)
 fill = true
-metadata/_custom_type_script = "uid://bdiex43d02thb"
+metadata/_custom_type_script = "uid://cd6rji7ahuiu0"
 
-[node name="draw_layer2" type="Control" parent="t2/t1" unique_id=139128772]
+[node name="drawlayer2" type="Control" parent="projection2/projection1" unique_id=187978318]
 anchors_preset = 0
-offset_left = 5.0
-offset_right = 5.0
-pivot_offset = Vector2(-5, 0)
-script = ExtResource("2_udu2p")
-width = 90.0
-height = 90.0
+offset_left = 1.0
+offset_right = 1.0
+scale = Vector2(5, 5)
+pivot_offset = Vector2(-1, 0)
+mouse_filter = 2
+script = ExtResource("1_yhj56")
+width = 18.0
+height = 18.0
 border = false
-border_color = Color(0, 0, 0, 1)
 fill = true
-metadata/_custom_type_script = "uid://bdiex43d02thb"
+metadata/_custom_type_script = "uid://cd6rji7ahuiu0"
 
-[node name="btnDebug" type="Button" parent="." unique_id=659100997]
+[node name="btnDebug" type="Button" parent="." unique_id=1067105155]
 visible = false
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 offset_left = -25.0
 offset_top = -25.0
 offset_right = 25.0
 offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
 pivot_offset = Vector2(25, 25)
 
 [connection signal="pressed" from="btnDebug" to="." method="_on_btn_debug_pressed"]

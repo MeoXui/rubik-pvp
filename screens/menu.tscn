@@ -1,12 +1,498 @@
-[gd_scene format=3 uid="uid://bnlnjy7d3swai"]
+[gd_scene format=3 uid="uid://5qo6j0hddkgp"]
 
-[ext_resource type="Script" uid="uid://dsantiliiyl6w" path="res://screens/menu.gd" id="1_dc0yw"]
+[ext_resource type="Script" uid="uid://4k1sg6v1gi78" path="res://screens/menu.gd" id="1_o3ram"]
+[ext_resource type="Script" uid="uid://ccf2btjospc05" path="res://others/ai_codes/zigzag_container.gd" id="3_dhgkt"]
+[ext_resource type="Script" uid="uid://dad47leri5g0e" path="res://others/footer.gd" id="3_lt0en"]
 
-[node name="Menu" type="Control" unique_id=1340668834]
+[node name="Menu" type="Control" unique_id=1601067926]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_dc0yw")
+mouse_filter = 2
+script = ExtResource("1_o3ram")
+
+[node name="btn_back" type="Button" parent="." unique_id=745688560]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_right = 0.05
+offset_right = 69.0
+offset_bottom = 107.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_hover_color = Color(0.5625, 0.5625, 0.5625, 1)
+theme_override_colors/font_outline_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 72
+text = "⤺"
+flat = true
+
+[node name="margin" type="MarginContainer" parent="." unique_id=834403340]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 72
+theme_override_constants/margin_bottom = 36
+
+[node name="ctn_fst" type="HBoxContainer" parent="margin" unique_id=2100993044]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="img_name" type="TextureRect" parent="margin/ctn_fst" unique_id=484476200]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+mouse_filter = 2
+
+[node name="ctn" type="VBoxContainer" parent="margin/ctn_fst" unique_id=1544430165]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="header" type="HBoxContainer" parent="margin/ctn_fst/ctn" unique_id=639165132]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="footer" type="HBoxContainer" parent="margin/ctn_fst/ctn" unique_id=1671737862]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+script = ExtResource("3_lt0en")
+
+[node name="btn_offline" type="Button" parent="margin/ctn_fst/ctn" unique_id=989265622]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+text = "Offline"
+
+[node name="btn_online" type="Button" parent="margin/ctn_fst/ctn" unique_id=399610779]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+text = "Online"
+
+[node name="btn_extend" type="Button" parent="margin/ctn_fst/ctn" unique_id=705688037]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+text = "Extend"
+
+[node name="btn_testing" type="Button" parent="margin/ctn_fst/ctn" unique_id=1263273790]
+visible = false
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+text = "Testing"
+flat = true
+
+[node name="ctn_off" type="Control" parent="margin" unique_id=730225848]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ctn" type="VBoxContainer" parent="margin/ctn_off" unique_id=1829994309]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.333
+anchor_right = 0.667
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="header" type="HBoxContainer" parent="margin/ctn_off/ctn" unique_id=225459057]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="footer" type="HBoxContainer" parent="margin/ctn_off/ctn" unique_id=1136414613]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+script = ExtResource("3_lt0en")
+
+[node name="btn_quick" type="Button" parent="margin/ctn_off/ctn" unique_id=148947824]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+text = "Quick mode"
+
+[node name="btn_standard" type="Button" parent="margin/ctn_off/ctn" unique_id=1837482644]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+text = "Standard mode"
+
+[node name="btn_practice" type="Button" parent="margin/ctn_off/ctn" unique_id=1305216344]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+disabled = true
+text = "Practice mode"
+
+[node name="ctn_on" type="Control" parent="margin" unique_id=395521432]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ctn" type="VBoxContainer" parent="margin/ctn_on" unique_id=847342629]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.333
+anchor_right = 0.667
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="header" type="HBoxContainer" parent="margin/ctn_on/ctn" unique_id=1984610970]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="footer" type="HBoxContainer" parent="margin/ctn_on/ctn" unique_id=1610662235]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+script = ExtResource("3_lt0en")
+
+[node name="btn_quick" type="Button" parent="margin/ctn_on/ctn" unique_id=407777237]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+disabled = true
+text = "Quick mode"
+
+[node name="btn_standard" type="Button" parent="margin/ctn_on/ctn" unique_id=710263801]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+disabled = true
+text = "Standard mode"
+
+[node name="btn_ranked" type="Button" parent="margin/ctn_on/ctn" unique_id=445089993]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+disabled = true
+text = "Ranked mode"
+
+[node name="ctn_ext" type="VBoxContainer" parent="margin" unique_id=293555621]
+visible = false
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="header" type="HBoxContainer" parent="margin/ctn_ext" unique_id=1673111856]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="footer" type="HBoxContainer" parent="margin/ctn_ext" unique_id=1477317295]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+script = ExtResource("3_lt0en")
+
+[node name="hctn_btns1" type="HBoxContainer" parent="margin/ctn_ext" unique_id=1718196374]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 6
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="btn_classic" type="Button" parent="margin/ctn_ext/hctn_btns1" unique_id=1787937682]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 54
+text = "(Single) Classic"
+
+[node name="btn_simulate" type="Button" parent="margin/ctn_ext/hctn_btns1" unique_id=940191337]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 54
+disabled = true
+text = "(Watch) AI VS AI"
+
+[node name="hctn_btns2" type="HBoxContainer" parent="margin/ctn_ext" unique_id=1508979475]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 6
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="btn_multi" type="Button" parent="margin/ctn_ext/hctn_btns2" unique_id=1242901014]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 54
+disabled = true
+text = "Multi mode"
+
+[node name="btn_teams" type="Button" parent="margin/ctn_ext/hctn_btns2" unique_id=425513932]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 54
+disabled = true
+text = "Team battle"
+
+[node name="hctn_btns3" type="HBoxContainer" parent="margin/ctn_ext" unique_id=702840427]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 6
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="btn_others" type="Button" parent="margin/ctn_ext/hctn_btns3" unique_id=236385399]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 54
+disabled = true
+text = "
+"
+flat = true
+
+[node name="btn_challenge" type="Button" parent="margin/ctn_ext/hctn_btns3" unique_id=272580892]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 54
+disabled = true
+text = "IF YOU ARE A GOD"
+
+[node name="ctn_tes" type="VBoxContainer" parent="margin" unique_id=1468029661]
+visible = false
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="header" type="HBoxContainer" parent="margin/ctn_tes" unique_id=205174855]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="footer" type="HBoxContainer" parent="margin/ctn_tes" unique_id=1601695066]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+script = ExtResource("3_lt0en")
+
+[node name="hctn_btns3" type="HBoxContainer" parent="margin/ctn_tes" unique_id=2044235479]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 6
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="btn_player_rubick" type="Button" parent="margin/ctn_tes/hctn_btns3" unique_id=179237844]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 54
+text = "Players rubick"
+flat = true
+
+[node name="btn_notyet" type="Button" parent="margin/ctn_tes/hctn_btns3" unique_id=1734948402]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 54
+disabled = true
+flat = true
+
+[node name="ctn_typ" type="Control" parent="margin" unique_id=1127100448]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ctn" type="HBoxContainer" parent="margin/ctn_typ" unique_id=1854355490]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.45
+anchor_right = 0.95
+anchor_bottom = 0.55
+offset_top = -50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 6
+mouse_filter = 2
+theme_override_constants/separation = 60
+
+[node name="btn_turnbased" type="Button" parent="margin/ctn_typ/ctn" unique_id=1994522893]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 54
+text = "Turnbased"
+
+[node name="btn_realtime" type="Button" parent="margin/ctn_typ/ctn" unique_id=1887691691]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 54
+text = "Realtime"
+
+[node name="ctn_rub" type="Control" parent="margin" unique_id=197898943]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ctn" type="Container" parent="margin/ctn_rub" unique_id=344398524]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_right = 0.8
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_dhgkt")
+main_separation = 12
+cross_separation = -60
+start_reversed = true
+metadata/_custom_type_script = "uid://ccf2btjospc05"
+
+[node name="header" type="HBoxContainer" parent="margin/ctn_rub/ctn" unique_id=1749399215]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="footer" type="HBoxContainer" parent="margin/ctn_rub/ctn" unique_id=1890483630]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+script = ExtResource("3_lt0en")
+
+[node name="btn_rubik2" type="Button" parent="margin/ctn_rub/ctn" unique_id=1034579426]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+disabled = true
+text = "Rubik 2"
+
+[node name="btn_rubik3" type="Button" parent="margin/ctn_rub/ctn" unique_id=944720603]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+text = "Rubik 3"
+
+[node name="btn_rubik4" type="Button" parent="margin/ctn_rub/ctn" unique_id=2083370349]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+disabled = true
+text = "Rubik 4"
+
+[connection signal="pressed" from="btn_back" to="." method="_on_btn_back_pressed"]
+[connection signal="pressed" from="margin/ctn_fst/ctn/btn_offline" to="." method="_on_btn_line_pressed" binds= [false]]
+[connection signal="pressed" from="margin/ctn_fst/ctn/btn_online" to="." method="_on_btn_line_pressed" binds= [true]]
+[connection signal="pressed" from="margin/ctn_fst/ctn/btn_extend" to="." method="_on_btn_extend_pressed"]
+[connection signal="pressed" from="margin/ctn_fst/ctn/btn_testing" to="." method="_on_btn_testing_pressed"]
+[connection signal="pressed" from="margin/ctn_off/ctn/btn_quick" to="." method="_on_btn_mode_pressed" binds= [0]]
+[connection signal="pressed" from="margin/ctn_off/ctn/btn_standard" to="." method="_on_btn_mode_pressed" binds= [1]]
+[connection signal="pressed" from="margin/ctn_off/ctn/btn_practice" to="." method="_on_btn_mode_pressed" binds= [-1]]
+[connection signal="pressed" from="margin/ctn_on/ctn/btn_quick" to="." method="_on_btn_mode_pressed" binds= [0]]
+[connection signal="pressed" from="margin/ctn_on/ctn/btn_standard" to="." method="_on_btn_mode_pressed" binds= [1]]
+[connection signal="pressed" from="margin/ctn_on/ctn/btn_ranked" to="." method="_on_btn_mode_pressed" binds= [2]]
+[connection signal="pressed" from="margin/ctn_ext/hctn_btns1/btn_classic" to="." method="_on_btn_classic_pressed"]
+[connection signal="pressed" from="margin/ctn_ext/hctn_btns1/btn_simulate" to="." method="_on_btn_simulate_pressed"]
+[connection signal="pressed" from="margin/ctn_ext/hctn_btns2/btn_multi" to="." method="_on_btn_mode_pressed" binds= [3]]
+[connection signal="pressed" from="margin/ctn_ext/hctn_btns2/btn_teams" to="." method="_on_btn_mode_pressed" binds= [4]]
+[connection signal="pressed" from="margin/ctn_ext/hctn_btns3/btn_challenge" to="." method="_on_btn_challenge_pressed"]
+[connection signal="pressed" from="margin/ctn_tes/hctn_btns3/btn_player_rubick" to="." method="_on_btn_player_rubick_pressed"]
+[connection signal="pressed" from="margin/ctn_typ/ctn/btn_turnbased" to="." method="_on_btn_type_pressed" binds= [true]]
+[connection signal="pressed" from="margin/ctn_typ/ctn/btn_realtime" to="." method="_on_btn_type_pressed" binds= [false]]
+[connection signal="pressed" from="margin/ctn_rub/ctn/btn_rubik2" to="." method="_on_btn_rubik_pressed" binds= [2]]
+[connection signal="pressed" from="margin/ctn_rub/ctn/btn_rubik3" to="." method="_on_btn_rubik_pressed" binds= [3]]
+[connection signal="pressed" from="margin/ctn_rub/ctn/btn_rubik4" to="." method="_on_btn_rubik_pressed" binds= [4]]
