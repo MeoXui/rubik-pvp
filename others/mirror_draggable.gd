@@ -1,7 +1,7 @@
 extends TextureRect
 
 
-@onready var subview := get_parent().get_node("subview2") as SubViewport
+@onready var subview := $"../subview2" as SubViewport
 var is_mouse_holding := false
 var old_pos: Vector2
 

@@ -67,7 +67,7 @@ func _to_string() -> String:
 		return "HOLD"
 	var s: String = "Rotate "
 	if is_side_rotate:
-		s += "side " + str(side) + " ⊥ "
+		s += "side "
 	s += "XYZ"[axis] + "-axis "
 	s += ["cancel", "forward", "twice", "reverse"][direct]
 	return s

@@ -14,7 +14,10 @@ var end_loca: Control = null:
 var is_mouse_holding := false
 signal start_selecting()
 signal end_selecting()
+signal use_turns(rotate: Rotate)
 signal rotating(rotate: Rotate)
+signal rotate_side_on_off(is_on: bool)
+signal rotate_axis_on_off(is_on: bool)
 
 
 func _input(event: InputEvent) -> void:
@@ -39,7 +42,8 @@ func rotate(rotate_name: String):
 		if Setting.rubiksize == 3 and rotate_name in Setting.r3_rotate_names:
 			r = Setting.r3_rotate_values[rotate_name]
 			rotating.emit(r)
-		%Recorder._on_record(r)
+		use_turns.emit(r)
+		%Recorder._on_record(r, true)
 
 
 func _on_btn_play_pressed() -> void:

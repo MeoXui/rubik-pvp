@@ -369,12 +369,12 @@ theme_override_font_sizes/font_size = 54
 text = "Players rubick"
 flat = true
 
-[node name="btn_notyet" type="Button" parent="margin/ctn_tes/hctn_btns3" unique_id=1734948402]
+[node name="btn_battle_scr" type="Button" parent="margin/ctn_tes/hctn_btns3" unique_id=1734948402]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 54
-disabled = true
+text = "Battle Screen"
 flat = true
 
 [node name="ctn_typ" type="Control" parent="margin" unique_id=1127100448]
@@ -491,6 +491,7 @@ text = "Rubik 4"
 [connection signal="pressed" from="margin/ctn_ext/hctn_btns2/btn_teams" to="." method="_on_btn_mode_pressed" binds= [4]]
 [connection signal="pressed" from="margin/ctn_ext/hctn_btns3/btn_challenge" to="." method="_on_btn_challenge_pressed"]
 [connection signal="pressed" from="margin/ctn_tes/hctn_btns3/btn_player_rubick" to="." method="_on_btn_player_rubick_pressed"]
+[connection signal="pressed" from="margin/ctn_tes/hctn_btns3/btn_battle_scr" to="." method="_on_btn_battle_scr_pressed"]
 [connection signal="pressed" from="margin/ctn_typ/ctn/btn_turnbased" to="." method="_on_btn_type_pressed" binds= [true]]
 [connection signal="pressed" from="margin/ctn_typ/ctn/btn_realtime" to="." method="_on_btn_type_pressed" binds= [false]]
 [connection signal="pressed" from="margin/ctn_rub/ctn/btn_rubik2" to="." method="_on_btn_rubik_pressed" binds= [2]]

@@ -155,13 +155,11 @@ theme_override_constants/separation = 12
 [node name="txt_side" type="Label" parent="PlayerARubik/mirror1/ctn_turn" unique_id=739389053]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Số lần xoay: 1"
 
 [node name="txt_axis" type="Label" parent="PlayerARubik/mirror1/ctn_turn" unique_id=999576328]
 visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Số lần lật: 2"
 
 [node name="btn_end" type="Button" parent="PlayerARubik/mirror1/ctn_turn" unique_id=1344939070]
 visible = false
@@ -169,6 +167,20 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Kết lượt
 "
+
+[node name="btn_debug" type="Button" parent="PlayerARubik/mirror1" unique_id=361313127]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -25.0
+offset_bottom = 25.0
+grow_horizontal = 0
+grow_vertical = 2
 
 [node name="mirror2" type="TextureRect" parent="PlayerARubik" unique_id=1138910424]
 z_index = 10
@@ -185,7 +197,6 @@ offset_bottom = 360.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.3, 0.3)
-pivot_offset = Vector2(0, 360)
 flip_h = true
 script = ExtResource("4_0q410")
 
@@ -249,13 +260,11 @@ theme_override_constants/separation = 12
 [node name="txt_side" type="Label" parent="PlayerBRubik/mirror1/ctn_turn" unique_id=406241312]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Số lần xoay: 1"
 
 [node name="txt_axis" type="Label" parent="PlayerBRubik/mirror1/ctn_turn" unique_id=143159539]
 visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Số lần lật: 2"
 
 [node name="btn_end" type="Button" parent="PlayerBRubik/mirror1/ctn_turn" unique_id=1610073989]
 visible = false
@@ -263,6 +272,20 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Kết lượt
 "
+
+[node name="btn_debug" type="Button" parent="PlayerBRubik/mirror1" unique_id=1116516766]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -25.0
+offset_bottom = 25.0
+grow_horizontal = 0
+grow_vertical = 2
 
 [node name="mirror2" type="TextureRect" parent="PlayerBRubik" unique_id=1922283355]
 z_index = 10
@@ -279,7 +302,7 @@ offset_bottom = 360.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.3, 0.3)
-pivot_offset = Vector2(720, 360)
+pivot_offset = Vector2(0, 720)
 flip_h = true
 script = ExtResource("4_0q410")
 
@@ -323,4 +346,6 @@ vertical_alignment = 1
 [connection signal="pressed" from="SampleRubik/ctn_confirms/ctnB/btn_refuses" to="Controller" method="_on_btn_refuses_pressed" binds= ["B"]]
 [connection signal="pressed" from="SampleRubik/ctn_confirms/ctnB/btn_agrees" to="Controller" method="_on_btn_agrees_pressed" binds= ["B"]]
 [connection signal="pressed" from="PlayerARubik/mirror1/ctn_turn/btn_end" to="Controller" method="_on_turn_changes"]
+[connection signal="pressed" from="PlayerARubik/mirror1/btn_debug" to="PlayerARubik" method="_on_btn_debug_pressed"]
 [connection signal="pressed" from="PlayerBRubik/mirror1/ctn_turn/btn_end" to="Controller" method="_on_turn_changes"]
+[connection signal="pressed" from="PlayerBRubik/mirror1/btn_debug" to="PlayerBRubik" method="_on_btn_debug_pressed"]

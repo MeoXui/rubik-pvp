@@ -2,7 +2,7 @@ extends TextureRect
 
 
 @export var passevent := true
-@onready var subview := get_parent().get_node("subview1") as SubViewport
+@onready var subview := $"../subview1" as SubViewport
 
 
 func _ready() -> void:

@@ -18,14 +18,15 @@ func _ready() -> void:
 	for layer in p1.get_children():
 		layer.fill_color = Setting.get_set_colors[nor]
 		layer.fill_color.a = 0.5
-	get_parent().rotating.connect(_rotate)
+	$"..".rotating.connect(_rotate)
 
 
 func _rotate(rotate: Rotate):
 	var a0 = (rotate.axis + 3) % 3
 	var a1 = (rotate.axis + 1) % 3
 	var a2 = (rotate.axis + 2) % 3
-	rotate.side = Setting.get_rubik_sides[rotate.side]
+	if rotate.side:
+		rotate.side = Setting.get_rubik_sides[rotate.side]
 	if not rotate.side:
 		var m = -cor[a1]
 		cor[a1] = cor[a2] * rotate.direct

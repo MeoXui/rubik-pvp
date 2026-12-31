@@ -11,18 +11,19 @@ func _ready() -> void:
 	txt.rotation = -rotation * 2 / 3
 	txt.pivot_offset = -txt.position
 	txt.text = ""
-	get_parent().start_selecting.connect(_show_instructions)
-	get_parent().end_selecting.connect(_show_instructions)
+	$"..".start_selecting.connect(_show_instructions)
+	$"..".end_selecting.connect(_show_instructions)
+	$"..".rotate_side_on_off.connect(_on_off)
 	var piece := preload("res://prefabs/piece.tscn").instantiate()
 	piece.name = "piece" + str(hash(cor))
 	piece.cor = cor
 	piece.rotation = rotation
-	get_parent().add_child(piece)
+	$"..".add_child(piece)
 
 
 func _show_instructions():
-	if get_parent().sta_loca:
-		var start: Vector3i  = get_parent().sta_loca.cor
+	if $"..".sta_loca:
+		var start: Vector3i  = $"..".sta_loca.cor
 		var diff: Vector3i = cor - start
 		var XYZD = [
 			abs(diff.x),
@@ -52,11 +53,11 @@ func _show_instructions():
 func _on_mouse_entered() -> void:
 	if btn.disabled:
 		return
-	if get_parent().sta_loca:
-		if $"." == get_parent().sta_loca or (rotate_name != "±H"):
-			get_parent().end_loca = $"."
-	elif get_parent().is_mouse_holding:
-		get_parent().sta_loca = $"."
+	if $"..".sta_loca:
+		if $"." == $"..".sta_loca or (rotate_name != "±H"):
+			$"..".end_loca = $"."
+	elif $"..".is_mouse_holding:
+		$"..".sta_loca = $"."
 		_on_down()
 
 
@@ -67,7 +68,13 @@ func _on_up() -> void:
 func _on_down() -> void:
 	if Setting.display_swipe_instructions:
 		btn.text = "❌"
-	get_parent().sta_loca = $"."
+	$"..".sta_loca = $"."
+
+
+func _on_off(is_on: bool):
+	btn.disabled = !is_on
+	btn.visible = is_on
+	txt.visible = is_on
 
 
 func _on_pressed() -> void:

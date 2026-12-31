@@ -1,5 +1,6 @@
 extends Node
 
+@onready var shuffle_steps = 27 if Setting.mode else 9
 
 @onready var samp_recor: Node = $"../SampleRubik/subview_ctn/subview1/Rubik/Recorder"
 @onready var btns_ctn: VBoxContainer =  $"../SampleRubik/btns_ctn"
@@ -42,8 +43,7 @@ func _ready() -> void:
 		$"../SampleRubik/mirror1".visible = true
 		ctn_play.visible = false
 		if Setting.mode != -1:
-			var step = 27 if Setting.mode else 7
-			ctn_random.get_node("spn_random").value = step + [0, 1].pick_random()
+			ctn_random.get_node("spn_random").value = shuffle_steps + [0, 1].pick_random()
 			ctn_random.get_node("spn_random").editable = false
 	for p in players_rubik:
 		rubiks.append(p.get_node("subview1/Rubik"))
@@ -87,9 +87,9 @@ func _on_players_decision():
 			p.is_free_turn_started = true
 			p.get_node("mirror1").passevent = true
 			if Setting.turnbased:
-				p.rota_side_count = 9 if Setting.mode else 4
+				p.rotate_side_count = 9 if Setting.mode else 4
 				if p != players_rubik[0]:
-					p.rota_side_count += 1
+					p.rotate_side_count += 1
 			else:
 				p.get_node("mirror1/txt_name").visible = false
 				p.get_node("mirror1/ctn_turn").visible = false
@@ -107,8 +107,7 @@ func _on_players_decision():
 		btn_agreesA.disabled = true
 		btn_refusesB.disabled = true
 		btn_agreesB.disabled = true
-		var step = 27 if Setting.mode else 7
-		ctn_random.get_node("spn_random").value = step + [0, 1].pick_random()
+		ctn_random.get_node("spn_random").value = shuffle_steps + [0, 1].pick_random()
 
 
 func _on_turn_changes():

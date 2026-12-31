@@ -21,4 +21,4 @@ func spawn(cor: Vector3i, pos: Vector2, rota: float):
 	loca.cor = cor
 	loca.position = pos
 	loca.rotation = rota
-	get_parent().add_child(loca)
+	$"..".add_child(loca)

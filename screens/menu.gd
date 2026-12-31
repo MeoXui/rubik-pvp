@@ -113,3 +113,8 @@ func _on_btn_testing_pressed() -> void:
 func _on_btn_player_rubick_pressed() -> void:
 	nextscreen = "res://screens/player_rubik.tscn"
 	go_to_screen()
+
+
+func _on_btn_battle_scr_pressed() -> void:
+	nextscreen = "res://screens/battle.tscn"
+	go_to_screen()

@@ -122,11 +122,12 @@ func rewind_histories(record: bool = false, absolute: bool = false, step: int = 
 
 func rewind_memories(record: bool = true, step: int = 1):
 	get_tree().set_group("PBtn", "disabled", true)
-	var rotate = Rotate.HOLD
+	var rotate := Rotate.HOLD
 	while memories.size():
 		if play_speed < INF and 1.0 / play_speed > get_process_delta_time():
 			await get_tree().create_timer(1.0 / play_speed).timeout
-		rotate = memories.pop_back().invert
+		rotate = memories.pop_back()
+		rotate = rotate.invert
 		if record:
 			_on_record(rotate)
 		$"..".rotating.emit(rotate)
