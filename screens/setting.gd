@@ -1,6 +1,9 @@
 extends Node
 
 
+@onready var _setting: MarginContainer = $ctn_setting/margin
+
+
 const SAVE_PATH = "user://saved_settings.cfg"
 
 
@@ -137,3 +140,7 @@ func reset_to_default() -> void:
 	display_swipe_instructions = false
 	InputMap.load_from_project_settings()
 	save_settings()
+
+
+func _on_btn_toggled(toggled_on: bool) -> void:
+	_setting.visible = toggled_on

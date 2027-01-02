@@ -412,43 +412,42 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 54
 text = "Realtime"
 
-[node name="ctn_rub" type="Control" parent="margin" unique_id=197898943]
+[node name="ctn_rub" type="ScrollContainer" parent="margin" unique_id=1556619138]
 visible = false
 layout_mode = 2
-mouse_filter = 2
 
-[node name="ctn" type="Container" parent="margin/ctn_rub" unique_id=344398524]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.2
-anchor_right = 0.8
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ctn" type="Container" parent="margin/ctn_rub" unique_id=1736990656]
+custom_minimum_size = Vector2(778, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 3
+mouse_filter = 2
 script = ExtResource("3_dhgkt")
-main_separation = 12
+main_separation = 72
 cross_separation = -60
 start_reversed = true
 metadata/_custom_type_script = "uid://ccf2btjospc05"
 
-[node name="header" type="HBoxContainer" parent="margin/ctn_rub/ctn" unique_id=1749399215]
+[node name="header" type="HBoxContainer" parent="margin/ctn_rub/ctn" unique_id=1614314768]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 2
 size_flags_stretch_ratio = 0.0
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="footer" type="HBoxContainer" parent="margin/ctn_rub/ctn" unique_id=1890483630]
+[node name="footer" type="HBoxContainer" parent="margin/ctn_rub/ctn" unique_id=1277199837]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 10
 size_flags_stretch_ratio = 0.0
 mouse_filter = 2
 theme_override_constants/separation = 12
 script = ExtResource("3_lt0en")
 
-[node name="btn_rubik2" type="Button" parent="margin/ctn_rub/ctn" unique_id=1034579426]
+[node name="btn_rubik2" type="Button" parent="margin/ctn_rub/ctn" unique_id=1464204827]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -457,7 +456,7 @@ theme_override_font_sizes/font_size = 54
 disabled = true
 text = "Rubik 2"
 
-[node name="btn_rubik3" type="Button" parent="margin/ctn_rub/ctn" unique_id=944720603]
+[node name="btn_rubik3" type="Button" parent="margin/ctn_rub/ctn" unique_id=1412366190]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -465,7 +464,7 @@ size_flags_vertical = 6
 theme_override_font_sizes/font_size = 54
 text = "Rubik 3"
 
-[node name="btn_rubik4" type="Button" parent="margin/ctn_rub/ctn" unique_id=2083370349]
+[node name="btn_rubik4" type="Button" parent="margin/ctn_rub/ctn" unique_id=1395839606]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -494,6 +493,3 @@ text = "Rubik 4"
 [connection signal="pressed" from="margin/ctn_tes/hctn_btns3/btn_battle_scr" to="." method="_on_btn_battle_scr_pressed"]
 [connection signal="pressed" from="margin/ctn_typ/ctn/btn_turnbased" to="." method="_on_btn_type_pressed" binds= [true]]
 [connection signal="pressed" from="margin/ctn_typ/ctn/btn_realtime" to="." method="_on_btn_type_pressed" binds= [false]]
-[connection signal="pressed" from="margin/ctn_rub/ctn/btn_rubik2" to="." method="_on_btn_rubik_pressed" binds= [2]]
-[connection signal="pressed" from="margin/ctn_rub/ctn/btn_rubik3" to="." method="_on_btn_rubik_pressed" binds= [3]]
-[connection signal="pressed" from="margin/ctn_rub/ctn/btn_rubik4" to="." method="_on_btn_rubik_pressed" binds= [4]]

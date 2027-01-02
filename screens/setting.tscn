@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://dedj3ltnxxgxc"]
 
 [ext_resource type="Script" uid="uid://gsd7r6fjdqyd" path="res://screens/setting.gd" id="1_8wude"]
+[ext_resource type="Script" uid="uid://dad47leri5g0e" path="res://others/footer.gd" id="2_a3vm0"]
+
+[sub_resource type="FontVariation" id="FontVariation_a3vm0"]
+variation_embolden = -0.5
+variation_transform = Transform2D(1, 0.27, 0, 1, 0, 0)
+spacing_glyph = 1
 
 [node name="Setting" type="CanvasLayer" unique_id=144114163]
 script = ExtResource("1_8wude")
 
-[node name="ctn" type="Control" parent="." unique_id=1190670340]
+[node name="ctn_setting" type="Control" parent="." unique_id=1190670340]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,32 +20,150 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="margin" type="MarginContainer" parent="ctn" unique_id=541651271]
+[node name="margin" type="MarginContainer" parent="ctn_setting" unique_id=541651271]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
+offset_left = -720.0
+grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 3
-theme_override_constants/margin_top = 1
-theme_override_constants/margin_right = 3
-theme_override_constants/margin_bottom = 1
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 72
+theme_override_constants/margin_bottom = 36
 
-[node name="btn_setting" type="Button" parent="ctn/margin" unique_id=550645803]
+[node name="tabs" type="TabContainer" parent="ctn_setting/margin" unique_id=1705255691]
 layout_mode = 2
+mouse_filter = 0
+theme_override_font_sizes/font_size = 24
+tab_alignment = 1
+tab_sizing = 3
+current_tab = 0
+tab_0/title = "Display"
+tab_1/title = "Audio"
+tab_2/title = "Control"
+
+[node name="margin_display" type="MarginContainer" parent="ctn_setting/margin/tabs" unique_id=1831393320]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+metadata/_tab_index = 0
+metadata/_tab_name = "Display"
+
+[node name="scroll" type="ScrollContainer" parent="ctn_setting/margin/tabs/margin_display" unique_id=1069134249]
+layout_mode = 2
+
+[node name="margin" type="MarginContainer" parent="ctn_setting/margin/tabs/margin_display/scroll" unique_id=1641644338]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/margin_right = 12
+
+[node name="ctn" type="VBoxContainer" parent="ctn_setting/margin/tabs/margin_display/scroll/margin" unique_id=2140510286]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="margin_audio" type="MarginContainer" parent="ctn_setting/margin/tabs" unique_id=2031897965]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+metadata/_tab_index = 1
+metadata/_tab_name = "Audio"
+
+[node name="scroll" type="ScrollContainer" parent="ctn_setting/margin/tabs/margin_audio" unique_id=2018311315]
+layout_mode = 2
+
+[node name="margin" type="MarginContainer" parent="ctn_setting/margin/tabs/margin_audio/scroll" unique_id=110825072]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/margin_right = 12
+
+[node name="ctn" type="VBoxContainer" parent="ctn_setting/margin/tabs/margin_audio/scroll/margin" unique_id=995839830]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="txt_notify" type="Label" parent="ctn_setting/margin/tabs/margin_audio/scroll/margin/ctn" unique_id=900293206]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_a3vm0")
+theme_override_font_sizes/font_size = 24
+text = "There are currently no audio settings configured..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="margin_control" type="MarginContainer" parent="ctn_setting/margin/tabs" unique_id=119972251]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+metadata/_tab_index = 2
+metadata/_tab_name = "Control"
+
+[node name="scroll" type="ScrollContainer" parent="ctn_setting/margin/tabs/margin_control" unique_id=208202877]
+layout_mode = 2
+
+[node name="margin" type="MarginContainer" parent="ctn_setting/margin/tabs/margin_control/scroll" unique_id=1641666556]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/margin_right = 12
+
+[node name="ctn" type="VBoxContainer" parent="ctn_setting/margin/tabs/margin_control/scroll/margin" unique_id=375975458]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="btn_setting" type="Button" parent="ctn_setting" unique_id=550645803]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -85.0
+offset_top = 1.0
+offset_right = -3.0
+offset_bottom = 83.0
+grow_horizontal = 0
 size_flags_horizontal = 8
 size_flags_vertical = 0
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.6039216)
 theme_override_font_sizes/font_size = 54
+toggle_mode = true
 text = "⚙"
 flat = true
 
-[node name="txt_version" type="Label" parent="ctn/margin" unique_id=790809593]
-layout_mode = 2
+[node name="txt_version" type="Label" parent="ctn_setting" unique_id=790809593]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -29.0
+offset_right = 61.0
+offset_bottom = -6.0
+grow_vertical = 0
 size_flags_horizontal = 0
 size_flags_vertical = 8
 text = "v 0.1.0"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("2_a3vm0")
+
+[connection signal="toggled" from="ctn_setting/btn_setting" to="." method="_on_btn_toggled"]

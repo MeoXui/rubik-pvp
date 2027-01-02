@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://xdtso8kfgps6" path="res://others/frame.gd" id="1_y5non"]
 [ext_resource type="Script" uid="uid://cbggvgtkx0y6y" path="res://others/play_and_recorder.gd" id="2_6ihor"]
 [ext_resource type="Script" uid="uid://b7gqbqw2qb5pr" path="res://others/ctn_axes_btn.gd" id="4_45dgl"]
+[ext_resource type="Script" uid="uid://rxrir10slk3f" path="res://others/ctn_sub_btn.gd" id="5_tn4ec"]
 
 [node name="Rubik" type="Control" unique_id=1966775576]
 layout_mode = 3
@@ -40,3 +41,10 @@ anchors_preset = 0
 offset_left = -360.0
 offset_right = -360.0
 script = ExtResource("4_45dgl")
+
+[node name="ctn_sub_btn" type="Control" parent="." unique_id=1226343163]
+visible = false
+anchors_preset = 0
+offset_left = -360.0
+offset_right = -360.0
+script = ExtResource("5_tn4ec")

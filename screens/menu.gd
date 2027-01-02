@@ -10,7 +10,7 @@ extends Control
 @onready var ctn_ext: VBoxContainer = $margin/ctn_ext
 @onready var ctn_tes: VBoxContainer = $margin/ctn_tes
 @onready var ctn_typ: Control = $margin/ctn_typ
-@onready var ctn_rub: Control = $margin/ctn_rub
+@onready var ctn_rub: ScrollContainer = $margin/ctn_rub
 
 
 @onready var back_list := [ctn_fst]
