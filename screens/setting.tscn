@@ -86,6 +86,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="grid_colors" type="GridContainer" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn" unique_id=677862882]
+unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 columns = 2
@@ -141,6 +142,32 @@ custom_maximum_size = Vector2(120, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 color = Color(1, 0.5019608, 0, 1)
+
+[node name="txt_right" type="Label" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors" unique_id=1578801073]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Right side color:"
+vertical_alignment = 1
+
+[node name="color_right" type="ColorPickerButton" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors" unique_id=179618474]
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 0, 1, 1)
+
+[node name="txt_left" type="Label" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors" unique_id=969059171]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Left side color:"
+vertical_alignment = 1
+
+[node name="color_left" type="ColorPickerButton" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors" unique_id=479997720]
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 1, 0, 1)
 
 [node name="margin_audio" type="MarginContainer" parent="ctn_setting/margin/tabs" unique_id=2031897965]
 visible = false
@@ -237,4 +264,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("2_a3vm0")
 
+[connection signal="color_changed" from="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors/color_up" to="." method="save_colors" binds= [Vector3i(0, 1, 0)]]
+[connection signal="color_changed" from="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors/color_down" to="." method="save_colors" binds= [Vector3i(0, -1, 0)]]
+[connection signal="color_changed" from="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors/color_front" to="." method="save_colors" binds= [Vector3i(0, 0, 1)]]
+[connection signal="color_changed" from="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors/color_back" to="." method="save_colors" binds= [Vector3i(0, 0, -1)]]
+[connection signal="color_changed" from="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors/color_right" to="." method="save_colors" binds= [Vector3i(1, 0, 0)]]
+[connection signal="color_changed" from="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors/color_left" to="." method="save_colors" binds= [Vector3i(-1, 0, 0)]]
 [connection signal="toggled" from="ctn_setting/btn_setting" to="." method="_on_btn_toggled"]

@@ -1,9 +1,7 @@
 extends Node
 
 
-@onready var _setting: MarginContainer = $ctn_setting/margin
-
-
+@onready var ctn_setting: MarginContainer = $ctn_setting/margin
 const SAVE_PATH = "user://saved_settings.cfg"
 
 
@@ -26,6 +24,13 @@ var set_rubik_sides = {
 
 
 #thiết lập mặt rubik
+@onready var grid_colors: GridContainer = %grid_colors
+@onready var color_up: ColorPickerButton = grid_colors.get_node("color_up")
+@onready var color_down: ColorPickerButton = grid_colors.get_node("color_down")
+@onready var color_front: ColorPickerButton = grid_colors.get_node("color_front")
+@onready var color_back: ColorPickerButton = grid_colors.get_node("color_back")
+@onready var color_right: ColorPickerButton = grid_colors.get_node("color_right")
+@onready var color_left: ColorPickerButton = grid_colors.get_node("color_left")
 var default_colors = {
 	Vector3i(0, 1, 0) : Color.WHITE,
 	Vector3i(0, -1, 0) : Color.YELLOW,
@@ -97,8 +102,6 @@ func remap_action(action_name: String, new_event: InputEvent) -> void:
 func save_settings():
 	var config = ConfigFile.new()
 	
-	config.set_value("Colors", "seted_olors", get_set_colors)
-	
 	for action in axis_rotate_names:
 		var events = InputMap.action_get_events(action)
 		if events.size() > 0:
@@ -117,7 +120,7 @@ func load_settings():
 	if config.load(SAVE_PATH) != OK:
 		return
 	
-	get_set_colors = config.get_value("Colors", "seted_olors", default_colors.duplicate())
+	load_colors(config)
 	display_swipe_instructions = config.get_value("Swipe", "display_instructions", false)
 	
 	for action in axis_rotate_names:
@@ -135,6 +138,22 @@ func load_settings():
 			InputMap.action_add_event(action, event)
 
 
+func save_colors(color: Color, key: Vector3i):
+	get_set_colors[key] = color
+	var config = ConfigFile.new()
+	config.set_value("Colors", "seted_olors", get_set_colors)
+	config.save(SAVE_PATH)
+
+
+func load_colors(config: ConfigFile):
+	get_set_colors = config.get_value("Colors", "seted_olors", default_colors.duplicate())
+	color_up.color = get_set_colors[Vector3i(0, 1, 0)]
+	color_down.color = get_set_colors[Vector3i(0, -1, 0)]
+	color_front.color = get_set_colors[Vector3i(0, 0, 1)]
+	color_back.color = get_set_colors[Vector3i(0, 0, -1)]
+	color_right.color = get_set_colors[Vector3i(1, 0, 0)]
+	color_left.color = get_set_colors[Vector3i(-1, 0, 0)]
+
 func reset_to_default() -> void:
 	get_set_colors = default_colors.duplicate()
 	display_swipe_instructions = false
@@ -143,4 +162,4 @@ func reset_to_default() -> void:
 
 
 func _on_btn_toggled(toggled_on: bool) -> void:
-	_setting.visible = toggled_on
+	ctn_setting.visible = toggled_on
