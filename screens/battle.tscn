@@ -197,7 +197,6 @@ offset_bottom = 360.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.3, 0.3)
-flip_h = true
 script = ExtResource("4_0q410")
 
 [node name="PlayerBRubik" parent="." unique_id=1956526918 node_paths=PackedStringArray("rivals") instance=ExtResource("2_h4lnp")]
@@ -303,7 +302,6 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.3, 0.3)
 pivot_offset = Vector2(0, 720)
-flip_h = true
 script = ExtResource("4_0q410")
 
 [node name="ctn_free_turn" type="Control" parent="." unique_id=238056761]

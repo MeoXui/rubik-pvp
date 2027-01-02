@@ -493,3 +493,6 @@ text = "Rubik 4"
 [connection signal="pressed" from="margin/ctn_tes/hctn_btns3/btn_battle_scr" to="." method="_on_btn_battle_scr_pressed"]
 [connection signal="pressed" from="margin/ctn_typ/ctn/btn_turnbased" to="." method="_on_btn_type_pressed" binds= [true]]
 [connection signal="pressed" from="margin/ctn_typ/ctn/btn_realtime" to="." method="_on_btn_type_pressed" binds= [false]]
+[connection signal="pressed" from="margin/ctn_rub/ctn/btn_rubik2" to="." method="_on_btn_rubik_pressed" binds= [2]]
+[connection signal="pressed" from="margin/ctn_rub/ctn/btn_rubik3" to="." method="_on_btn_rubik_pressed" binds= [3]]
+[connection signal="pressed" from="margin/ctn_rub/ctn/btn_rubik4" to="." method="_on_btn_rubik_pressed" binds= [4]]

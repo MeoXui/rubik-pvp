@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://gsd7r6fjdqyd" path="res://screens/setting.gd" id="1_8wude"]
 [ext_resource type="Script" uid="uid://dad47leri5g0e" path="res://others/footer.gd" id="2_a3vm0"]
 
+[sub_resource type="FontVariation" id="FontVariation_tptgw"]
+variation_embolden = 1.0
+spacing_glyph = 1
+spacing_space = 6
+
 [sub_resource type="FontVariation" id="FontVariation_a3vm0"]
 variation_embolden = -0.5
 variation_transform = Transform2D(1, 0.27, 0, 1, 0, 0)
@@ -21,6 +26,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="margin" type="MarginContainer" parent="ctn_setting" unique_id=541651271]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -38,7 +44,7 @@ theme_override_constants/margin_bottom = 36
 [node name="tabs" type="TabContainer" parent="ctn_setting/margin" unique_id=1705255691]
 layout_mode = 2
 mouse_filter = 0
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 36
 tab_alignment = 1
 tab_sizing = 3
 current_tab = 0
@@ -70,6 +76,71 @@ layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_constants/separation = 12
+
+[node name="txt_colors" type="Label" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn" unique_id=2087553328]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_tptgw")
+theme_override_font_sizes/font_size = 36
+text = "Rubik Sides Color"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="grid_colors" type="GridContainer" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn" unique_id=677862882]
+layout_mode = 2
+mouse_filter = 2
+columns = 2
+
+[node name="txt_up" type="Label" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors" unique_id=1789083774]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Up side color:"
+vertical_alignment = 1
+
+[node name="color_up" type="ColorPickerButton" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors" unique_id=1444384928]
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 1, 1, 1)
+
+[node name="txt_down" type="Label" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors" unique_id=531653930]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Down side color:"
+vertical_alignment = 1
+
+[node name="color_down" type="ColorPickerButton" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors" unique_id=1228866335]
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 1, 0, 1)
+
+[node name="txt_front" type="Label" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors" unique_id=878164194]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Front side color:"
+vertical_alignment = 1
+
+[node name="color_front" type="ColorPickerButton" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors" unique_id=368907508]
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0, 0, 1)
+
+[node name="txt_back" type="Label" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors" unique_id=1728370233]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Back side color:"
+vertical_alignment = 1
+
+[node name="color_back" type="ColorPickerButton" parent="ctn_setting/margin/tabs/margin_display/scroll/margin/ctn/grid_colors" unique_id=1822316649]
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0.5019608, 0, 1)
 
 [node name="margin_audio" type="MarginContainer" parent="ctn_setting/margin/tabs" unique_id=2031897965]
 visible = false

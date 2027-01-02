@@ -54,7 +54,6 @@ offset_bottom = 360.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("ViewportTexture_lt0en")
-flip_h = true
 
 [node name="subview_ctn" type="SubViewportContainer" parent="." unique_id=591997087]
 layout_mode = 1
